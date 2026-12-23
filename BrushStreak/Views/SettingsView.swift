@@ -6,6 +6,7 @@ struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @AppStorage("appearance") private var appearance = Appearance.system.rawValue
     @AppStorage(Haptics.settingKey) private var hapticsOn = true
+    @AppStorage(LiveCountdown.settingKey) private var liveCountdownOn = true
     @State private var testSent = false
 
     var body: some View {
@@ -149,6 +150,8 @@ struct SettingsView: View {
                 ForEach(Appearance.allCases) { option in Text(option.title).tag(option.rawValue) }
             }
             Toggle("Haptic feedback", isOn: $hapticsOn)
+            Toggle("Lock Screen countdown", isOn: $liveCountdownOn)
+                .onChange(of: liveCountdownOn) { _, _ in model.refreshInBackground() }
         }
     }
 

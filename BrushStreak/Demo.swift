@@ -6,6 +6,17 @@ import SwiftUI
 enum Demo {
     static var name: String? { UserDefaults.standard.string(forKey: "demo") }
 
+    /// Automated tests launch with `-resetData 1` to start like a fresh install.
+    static func resetIfAsked() {
+        guard UserDefaults.standard.bool(forKey: "resetData"), let id = Bundle.main.bundleIdentifier else { return }
+        UserDefaults.standard.removePersistentDomain(forName: id)
+        let folder = URL.applicationSupportDirectory
+        for file in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        where file.lastPathComponent.hasPrefix("BrushStreak.store") {
+            try? FileManager.default.removeItem(at: file)
+        }
+    }
+
     static var tab: RootView.Tab {
         switch name {
         case "history": return .history
@@ -102,6 +113,13 @@ struct WidgetGallery: View {
                 StreakWidgetView(state: state, size: .circular, now: now).frame(width: 72, height: 72)
                 StreakWidgetView(state: state, size: .rectangular, now: now).frame(width: 172, height: 76)
             }
+            CountdownBanner(
+                attributes: CountdownAttributes(routine: state.focus, dayText: state.day.description, streak: state.streak.current),
+                state: CountdownAttributes.ContentState(opens: state.window(state.focus).opens, closes: state.window(state.focus).closes,
+                                                        done: state.focus.tasks.filter { state.marks[$0] != nil }.map(\.rawValue)),
+                isOver: false)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .padding(.horizontal, 18)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.background.ignoresSafeArea())

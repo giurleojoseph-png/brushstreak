@@ -22,6 +22,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         NotificationService.registerCategories()
         AppModel.shared.startSleepUpdates()
+        LogTaskIntent.handler = { task, day in await AppModel.shared.logFromCountdown(task, on: day) }
         return true
     }
 

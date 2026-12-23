@@ -34,7 +34,7 @@ final class FlowTests: XCTestCase {
     }
 
     func testWholeDay() throws {
-        app.launchArguments = hours + ["-seedSleep", "40"]
+        app.launchArguments = hours + ["-seedSleep", "40", "-resetData", "1"]
         app.launch()
 
         // Set-up.
@@ -105,6 +105,43 @@ final class FlowTests: XCTestCase {
         wait(app.descendants(matching: .any)["1-day streak"], 10, "streak after a restart")
         app.tabBars.buttons["History"].tap()
         photo("11-history")
+    }
+
+    /// The countdown on the Lock Screen, and its buttons, with the app closed.
+    func testLockScreenCountdown() {
+        app.launchArguments = hours + ["-resetData", "1"]
+        app.launch()
+        wait(app.buttons["Get started"]).tap()
+        wait(app.buttons["Continue"]).tap()
+        wait(app.buttons["Not now"]).tap()
+        wait(app.buttons["Turn on reminders"])
+        app.buttons["Not now"].tap()
+        wait(app.buttons["Morning brush"])
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        photo("lock-0-island")
+        app.terminate()
+
+        let lock = NSSelectorFromString("pressLockButton")
+        XCUIDevice.shared.perform(lock)
+        sleep(2)
+        XCUIDevice.shared.perform(lock)
+        sleep(3)
+        photo("lock-1-screen")
+        let brush = springboard.buttons["Brush"]
+        wait(brush, 10, "countdown button on the Lock Screen: \(springboard.debugDescription.prefix(9000))")
+        brush.tap()
+        sleep(5)
+        photo("lock-2-brushed")
+        XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
+
+        app.launchArguments = hours
+        app.launch()
+        let tile = app.buttons["Morning brush"]
+        wait(tile)
+        photo("lock-3-app")
+        XCTAssertTrue((tile.value as? String ?? "").hasPrefix("Done"), "logged from the Lock Screen: \(String(describing: tile.value))")
     }
 
     func testTimer() {

@@ -3,7 +3,10 @@ import WidgetKit
 
 @main
 struct BrushStreakWidgetBundle: WidgetBundle {
-    var body: some Widget { StreakWidget() }
+    var body: some Widget {
+        StreakWidget()
+        CountdownLiveActivity()
+    }
 }
 
 struct StreakEntry: TimelineEntry {

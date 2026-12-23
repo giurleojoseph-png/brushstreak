@@ -121,6 +121,7 @@ struct SetUpView: View {
                 line(2, "Tap Apps and services, then Apple Health.")
                 line(3, "Tap Get started, agree, and turn on Sleep.")
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .card()
             Text("BrushStreak only reads sleep. Nothing leaves your phone.")
                 .font(.subheadline)

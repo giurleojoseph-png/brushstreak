@@ -51,6 +51,7 @@ struct RootView: View {
             }
         }
         .tint(Theme.mint)
+        .fontDesign(.rounded)
         .preferredColorScheme(Appearance(rawValue: appearance)?.colorScheme)
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active { Task { await model.becameActive() } }

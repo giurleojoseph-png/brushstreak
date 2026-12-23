@@ -64,6 +64,7 @@ final class AppModel: ObservableObject {
     private static func make() -> AppModel {
         #if DEBUG
         if let demo = Demo.model() { return demo }
+        Demo.resetIfAsked()
         #endif
         return AppModel()
     }
@@ -360,6 +361,7 @@ final class AppModel: ObservableObject {
 
         // If the history is unavailable, keep whatever is scheduled instead of guessing.
         guard store != nil, isSetUp else { return }
+        await LiveCountdown.refresh(state(at: now), canStart: UIApplication.shared.applicationState == .active)
         let sent = defaults.string(forKey: Key.wakeAlertDay).flatMap { DayKey($0) }
         let plan = ReminderPlanner.plan(now: now, timeZone: clock.timeZone, engine: engine, settings: reminders, wakeAlertSentFor: sent)
         if let alert = plan.wakeAlert {
@@ -398,6 +400,16 @@ final class AppModel: ObservableObject {
         } catch {
             errorMessage = "The test could not be scheduled. \(error.localizedDescription)"
         }
+    }
+
+    /// A button on the Lock Screen countdown.
+    func logFromCountdown(_ task: DentalTask, on day: DayKey) async {
+        let now = Date()
+        if day == clock.day(containing: now), !engine.log.isDone(task, on: day) {
+            let window = engine.window(task.routine, on: day, clock)
+            save([task], on: day, window.accepts(now) ? .onTime : .late, doneAt: now)
+        }
+        await refresh()
     }
 
     func handleNotification(action: String, routine: Routine, day: DayKey?, deliveredAt: Date) async {
