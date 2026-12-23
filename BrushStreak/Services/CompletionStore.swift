@@ -58,6 +58,11 @@ final class CompletionStore {
             groupContainer: .none,
             cloudKitDatabase: .none
         )
+        if !inMemory {
+            // A new install has no such folder yet, and SwiftData logs errors before it makes one.
+            try? FileManager.default.createDirectory(at: configuration.url.deletingLastPathComponent(),
+                                                     withIntermediateDirectories: true)
+        }
         container = try ModelContainer(for: TaskCompletion.self, DayRecord.self, configurations: configuration)
     }
 

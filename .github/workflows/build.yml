@@ -5,29 +5,27 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: build
-  cancel-in-progress: true
 jobs:
   build:
     # GitHub is short of Apple silicon Macs, so whichever kind is free first gives the answer.
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]
+        os: [macos-15, macos-26, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      TOKEN: ${{ github.token }}
+      OS: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build, test and take screenshots
-        run: bash .github/ci.sh
+      - name: Build
+        run: bash .github/ci.sh build
+      - name: Publish build result
+        if: always()
+        run: bash .github/publish.sh
+      - name: Test and take screenshots
+        run: bash .github/ci.sh test
       - name: Publish results
         if: always()
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          cd out
-          git init -q -b "ci-${{ matrix.os }}"
-          git add -A
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Results for $GITHUB_SHA"
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" "ci-${{ matrix.os }}"
+        run: bash .github/publish.sh
