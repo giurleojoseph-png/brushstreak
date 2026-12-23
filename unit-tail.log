@@ -1,0 +1,177 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project BrushStreak.xcodeproj -scheme BrushStreak -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath dd -configuration Release ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG "-only-testing:BrushStreakTests" test-without-building
+
+Build settings from command line:
+    ENABLE_TESTABILITY = YES
+    ONLY_ACTIVE_ARCH = YES
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-23 21:21:57.876128+0000 BrushStreak[7938:28625] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-23 21:21:57.876323+0000 BrushStreak[7938:28625] Errors found! Invalidating cache...
+2026-12-23 21:21:58.270040+0000 BrushStreak[7938:28625] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-23 21:21:58.270234+0000 BrushStreak[7938:28625] Errors found! Invalidating cache...
+2026-12-23 21:21:58.341443+0000 BrushStreak[7938:28771] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 21:21:58.590173+0000 BrushStreak[7938:28768] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-23 21:22:02.466.
+Test Suite 'BrushStreakTests.xctest' started at 2026-12-23 21:22:02.466.
+Test Suite 'DayTests' started at 2026-12-23 21:22:02.467.
+Test Case '-[BrushStreakTests.DayTests testDayNeverGoesBackwardsWithinAZone]' started.
+Test Case '-[BrushStreakTests.DayTests testDayNeverGoesBackwardsWithinAZone]' passed (0.445 seconds).
+Test Case '-[BrushStreakTests.DayTests testDaysTurnOverInTheMiddleOfSleep]' started.
+Test Case '-[BrushStreakTests.DayTests testDaysTurnOverInTheMiddleOfSleep]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.DayTests testEveryDayIsContiguousThroughDaylightSaving]' started.
+Test Case '-[BrushStreakTests.DayTests testEveryDayIsContiguousThroughDaylightSaving]' passed (3.137 seconds).
+Test Case '-[BrushStreakTests.DayTests testHistoryDoesNotMoveWithTimeZone]' started.
+Test Case '-[BrushStreakTests.DayTests testHistoryDoesNotMoveWithTimeZone]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.DayTests testKeyValidationAndArithmetic]' started.
+Test Case '-[BrushStreakTests.DayTests testKeyValidationAndArithmetic]' passed (0.005 seconds).
+Test Case '-[BrushStreakTests.DayTests testMidnightBoundary]' started.
+Test Case '-[BrushStreakTests.DayTests testMidnightBoundary]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.DayTests testTimer]' started.
+Test Case '-[BrushStreakTests.DayTests testTimer]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.DayTests testWakingUpEarlyStartsTheDayEarly]' started.
+Test Case '-[BrushStreakTests.DayTests testWakingUpEarlyStartsTheDayEarly]' passed (0.002 seconds).
+Test Suite 'DayTests' passed at 2026-12-23 21:22:06.065.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 3.595 (3.599) seconds
+Test Suite 'InstallExpiryTests' started at 2026-12-23 21:22:06.066.
+Test Case '-[BrushStreakTests.InstallExpiryTests testReadsTheEndDateFromASignedProfile]' started.
+Test Case '-[BrushStreakTests.InstallExpiryTests testReadsTheEndDateFromASignedProfile]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.InstallExpiryTests testUnreadableProfilesGiveNoDate]' started.
+Test Case '-[BrushStreakTests.InstallExpiryTests testUnreadableProfilesGiveNoDate]' passed (0.003 seconds).
+Test Case '-[BrushStreakTests.InstallExpiryTests testWarnsTheDayBeforeAndAtTheEnd]' started.
+Test Case '-[BrushStreakTests.InstallExpiryTests testWarnsTheDayBeforeAndAtTheEnd]' passed (0.001 seconds).
+Test Suite 'InstallExpiryTests' passed at 2026-12-23 21:22:06.073.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'ReminderTests' started at 2026-12-23 21:22:06.073.
+Test Case '-[BrushStreakTests.ReminderTests testActionDay]' started.
+Test Case '-[BrushStreakTests.ReminderTests testActionDay]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testAllOffMeansNothing]' started.
+Test Case '-[BrushStreakTests.ReminderTests testAllOffMeansNothing]' passed (0.006 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testDefaultPlanHasForeverRemindersPlusFollowUps]' started.
+Test Case '-[BrushStreakTests.ReminderTests testDefaultPlanHasForeverRemindersPlusFollowUps]' passed (0.005 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testFinishingEarlySilencesTodayButNotLaterDays]' started.
+Test Case '-[BrushStreakTests.ReminderTests testFinishingEarlySilencesTodayButNotLaterDays]' passed (0.093 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testFirstRemindersFireEveryDayForAYearWithoutOpeningTheApp]' started.
+Test Case '-[BrushStreakTests.ReminderTests testFirstRemindersFireEveryDayForAYearWithoutOpeningTheApp]' passed (1.168 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testMarkingDoneFromNotificationStopsRemindersAndBuildsTheStreak]' started.
+Test Case '-[BrushStreakTests.ReminderTests testMarkingDoneFromNotificationStopsRemindersAndBuildsTheStreak]' passed (0.553 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testNeverOverCapacityForAnySettings]' started.
+Test Case '-[BrushStreakTests.ReminderTests testNeverOverCapacityForAnySettings]' passed (1.690 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testNoWakeAlertWhenDoneOrTooLate]' started.
+Test Case '-[BrushStreakTests.ReminderTests testNoWakeAlertWhenDoneOrTooLate]' passed (0.008 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testNoWakeAlertWhenTheUsualReminderAlreadyDidTheJob]' started.
+Test Case '-[BrushStreakTests.ReminderTests testNoWakeAlertWhenTheUsualReminderAlreadyDidTheJob]' passed (0.006 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testPartialRoutineStillGetsRemindersNamingTheMissingTask]' started.
+Test Case '-[BrushStreakTests.ReminderTests testPartialRoutineStillGetsRemindersNamingTheMissingTask]' passed (0.018 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testRandomLifeNeverNagsWronglyAndNeverForgets]' started.
+Test Case '-[BrushStreakTests.ReminderTests testRandomLifeNeverNagsWronglyAndNeverForgets]' passed (30.562 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testReminderFollowsWallClockInNewTimeZone]' started.
+Test Case '-[BrushStreakTests.ReminderTests testReminderFollowsWallClockInNewTimeZone]' passed (0.008 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testSleepingInMovesTheWholeMorning]' started.
+Test Case '-[BrushStreakTests.ReminderTests testSleepingInMovesTheWholeMorning]' passed (0.010 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testTimesAndTextOfOneDay]' started.
+Test Case '-[BrushStreakTests.ReminderTests testTimesAndTextOfOneDay]' passed (0.004 seconds).
+Test Case '-[BrushStreakTests.ReminderTests testWakingEarlyReplacesTodaysUsualReminder]' started.
+Test Case '-[BrushStreakTests.ReminderTests testWakingEarlyReplacesTodaysUsualReminder]' passed (0.018 seconds).
+Test Suite 'ReminderTests' passed at 2026-12-23 21:22:40.234.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 34.151 (34.161) seconds
+Test Suite 'SleepTests' started at 2026-12-23 21:22:40.234.
+Test Case '-[BrushStreakTests.SleepTests testBedtimesOnBothSidesOfMidnight]' started.
+Test Case '-[BrushStreakTests.SleepTests testBedtimesOnBothSidesOfMidnight]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.SleepTests testEarlyAlarmCountsForTheNewDay]' started.
+Test Case '-[BrushStreakTests.SleepTests testEarlyAlarmCountsForTheNewDay]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testEmptyAndBrokenSamples]' started.
+Test Case '-[BrushStreakTests.SleepTests testEmptyAndBrokenSamples]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testInBedIsTheFallback]' started.
+Test Case '-[BrushStreakTests.SleepTests testInBedIsTheFallback]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testLearnsWeekdaysWeekendsAndLateBedtime]' started.
+Test Case '-[BrushStreakTests.SleepTests testLearnsWeekdaysWeekendsAndLateBedtime]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.SleepTests testNapsAreIgnored]' started.
+Test Case '-[BrushStreakTests.SleepTests testNapsAreIgnored]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testSleepingInUntilTheAfternoon]' started.
+Test Case '-[BrushStreakTests.SleepTests testSleepingInUntilTheAfternoon]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testStagesAreJoinedIntoOneNight]' started.
+Test Case '-[BrushStreakTests.SleepTests testStagesAreJoinedIntoOneNight]' passed (0.003 seconds).
+Test Case '-[BrushStreakTests.SleepTests testTooFewNightsChangeNothing]' started.
+Test Case '-[BrushStreakTests.SleepTests testTooFewNightsChangeNothing]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.SleepTests testTwoDevicesReportingTheSameNight]' started.
+Test Case '-[BrushStreakTests.SleepTests testTwoDevicesReportingTheSameNight]' passed (0.001 seconds).
+Test Suite 'SleepTests' passed at 2026-12-23 21:22:40.256.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.015 (0.022) seconds
+Test Suite 'StoreTests' started at 2026-12-23 21:22:40.256.
+Test Case '-[BrushStreakTests.StoreTests testFactsSurviveAReload]' started.
+Test Case '-[BrushStreakTests.StoreTests testFactsSurviveAReload]' passed (0.078 seconds).
+Test Case '-[BrushStreakTests.StoreTests testLateMarkIsCorrectedByALaterWakeUp]' started.
+Test Case '-[BrushStreakTests.StoreTests testLateMarkIsCorrectedByALaterWakeUp]' passed (0.038 seconds).
+Test Case '-[BrushStreakTests.StoreTests testNotificationActionLogsTheReminderDay]' started.
+Test Case '-[BrushStreakTests.StoreTests testNotificationActionLogsTheReminderDay]' passed (0.028 seconds).
+Test Case '-[BrushStreakTests.StoreTests testSaveIsIdempotentAndReversible]' started.
+Test Case '-[BrushStreakTests.StoreTests testSaveIsIdempotentAndReversible]' passed (0.017 seconds).
+Test Case '-[BrushStreakTests.StoreTests testSleepDataSetsTheWakeUpTime]' started.
+Test Case '-[BrushStreakTests.StoreTests testSleepDataSetsTheWakeUpTime]' passed (0.015 seconds).
+Test Case '-[BrushStreakTests.StoreTests testTapsFollowTheWindows]' started.
+Test Case '-[BrushStreakTests.StoreTests testTapsFollowTheWindows]' passed (0.012 seconds).
+Test Suite 'StoreTests' passed at 2026-12-23 21:22:40.475.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.188 (0.218) seconds
+Test Suite 'StreakTests' started at 2026-12-23 21:22:40.475.
+Test Case '-[BrushStreakTests.StreakTests testDateLineWestwardRepeatsADay]' started.
+Test Case '-[BrushStreakTests.StreakTests testDateLineWestwardRepeatsADay]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.StreakTests testEmpty]' started.
+Test Case '-[BrushStreakTests.StreakTests testEmpty]' passed (0.000 seconds).
+Test Case '-[BrushStreakTests.StreakTests testPartialDayBreaksStreakAndCorrectionRepairsIt]' started.
+Test Case '-[BrushStreakTests.StreakTests testPartialDayBreaksStreakAndCorrectionRepairsIt]' passed (0.008 seconds).
+Test Case '-[BrushStreakTests.StreakTests testPerfectDayNeedsAllFourOnTime]' started.
+Test Case '-[BrushStreakTests.StreakTests testPerfectDayNeedsAllFourOnTime]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.StreakTests testStatuses]' started.
+Test Case '-[BrushStreakTests.StreakTests testStatuses]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.StreakTests testStreakAcrossYearLeapDayAndDST]' started.
+Test Case '-[BrushStreakTests.StreakTests testStreakAcrossYearLeapDayAndDST]' passed (0.020 seconds).
+Test Case '-[BrushStreakTests.StreakTests testUnfinishedTodayKeepsStreakButMissedDayEndsIt]' started.
+Test Case '-[BrushStreakTests.StreakTests testUnfinishedTodayKeepsStreakButMissedDayEndsIt]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.StreakTests testWidgetRollsOverWithoutTheApp]' started.
+Test Case '-[BrushStreakTests.StreakTests testWidgetRollsOverWithoutTheApp]' passed (0.018 seconds).
+Test Suite 'StreakTests' passed at 2026-12-23 21:22:40.565.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.049 (0.090) seconds
+Test Suite 'WindowTests' started at 2026-12-23 21:22:40.565.
+Test Case '-[BrushStreakTests.WindowTests testAcceptsAndEarlyNight]' started.
+Test Case '-[BrushStreakTests.WindowTests testAcceptsAndEarlyNight]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.WindowTests testBedtimeBeforeMidnight]' started.
+Test Case '-[BrushStreakTests.WindowTests testBedtimeBeforeMidnight]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.WindowTests testEveryMinuteOfAYearHasOneConsistentAnswer]' started.
+Test Case '-[BrushStreakTests.WindowTests testEveryMinuteOfAYearHasOneConsistentAnswer]' passed (0.155 seconds).
+Test Case '-[BrushStreakTests.WindowTests testMarksOnlyEverImprove]' started.
+Test Case '-[BrushStreakTests.WindowTests testMarksOnlyEverImprove]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.WindowTests testMissingAWindowEndsTheStreakTheSameDay]' started.
+Test Case '-[BrushStreakTests.WindowTests testMissingAWindowEndsTheStreakTheSameDay]' passed (0.002 seconds).
+Test Case '-[BrushStreakTests.WindowTests testMoreTrustworthyWakeUpWins]' started.
+Test Case '-[BrushStreakTests.WindowTests testMoreTrustworthyWakeUpWins]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.WindowTests testRealWakeUpMovesTheMorningWindowOnly]' started.
+Test Case '-[BrushStreakTests.WindowTests testRealWakeUpMovesTheMorningWindowOnly]' passed (0.001 seconds).
+Test Case '-[BrushStreakTests.WindowTests testScheduleSanity]' started.
+Test Case '-[BrushStreakTests.WindowTests testScheduleSanity]' passed (0.000 seconds).
+Test Case '-[BrushStreakTests.WindowTests testStatesThroughOneDay]' started.
+Test Case '-[BrushStreakTests.WindowTests testStatesThroughOneDay]' passed (0.003 seconds).
+Test Case '-[BrushStreakTests.WindowTests testStreakSurvivesTheNightWindowAcrossMidnight]' started.
+Test Case '-[BrushStreakTests.WindowTests testStreakSurvivesTheNightWindowAcrossMidnight]' passed (0.005 seconds).
+Test Case '-[BrushStreakTests.WindowTests testWindowsFromUsualHours]' started.
+Test Case '-[BrushStreakTests.WindowTests testWindowsFromUsualHours]' passed (0.001 seconds).
+Test Suite 'WindowTests' passed at 2026-12-23 21:22:40.742.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.173 (0.177) seconds
+Test Suite 'BrushStreakTests.xctest' passed at 2026-12-23 21:22:40.742.
+	 Executed 61 tests, with 0 failures (0 unexpected) in 38.176 (38.276) seconds
+Test Suite 'All tests' passed at 2026-12-23 21:22:40.743.
+	 Executed 61 tests, with 0 failures (0 unexpected) in 38.176 (38.277) seconds
+2026-12-23 21:22:41.458 xcodebuild[5331:20814] [MT] IDETestOperationsObserverDebug: 67.357 elapsed -- Testing started completed.
+2026-12-23 21:22:41.458 xcodebuild[5331:20814] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 21:22:41.458 xcodebuild[5331:20814] [MT] IDETestOperationsObserverDebug: 67.357 sec, +67.357 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/brushstreak/brushstreak/dd/Logs/Test/Test-BrushStreak-2026.12.23_21-21-19-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

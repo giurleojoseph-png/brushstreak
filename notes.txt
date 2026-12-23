@@ -1,0 +1,55 @@
+1798061009.17 pid 11797 countdown before waiting: 0
+1798061009.18 pid 11797 countdown after waiting: 0
+1798061009.55 pid 11797 countdown finished
+1798061040.61 pid 12897 countdown before waiting: 1
+1798061040.63 pid 12897 countdown after waiting: 1
+1798061040.67 pid 12897 countdown updated, done: ["morningBrush"]
+1798061040.67 pid 12897 countdown finished
+1798061048.61 pid 12897 countdown before waiting: 1
+1798061048.61 pid 12897 countdown after waiting: 1
+1798061048.67 pid 12897 countdown finished
+1798061150.93 pid 18017 countdown before waiting: 0
+1798061150.94 pid 18017 countdown after waiting: 0
+1798061150.94 pid 18017 countdown finished
+1798061314.83 pid 25956 countdown before waiting: 0
+1798061314.83 pid 25956 countdown after waiting: 0
+1798061314.94 pid 25956 countdown finished
+1798061314.94 pid 25956 countdown before waiting: 1
+1798061314.95 pid 25956 countdown after waiting: 1
+1798061314.95 pid 25956 countdown finished
+1798061321.03 pid 25956 countdown before waiting: 1
+1798061321.03 pid 25956 countdown after waiting: 1
+1798061321.03 pid 25956 countdown finished
+1798061377.23 pid 27809 countdown before waiting: 1
+1798061378.09 pid 27809 countdown after waiting: 1
+1798061379.84 pid 27809 countdown before waiting: 0
+1798061379.87 pid 27809 countdown after waiting: 0
+1798061379.87 pid 27809 countdown finished
+1798061379.96 pid 27809 countdown finished
+1798061456.04 pid 32511 countdown before waiting: 0
+1798061456.05 pid 32511 countdown after waiting: 0
+1798061456.05 pid 32511 countdown finished
+1798061456.05 pid 32511 countdown before waiting: 0
+1798061456.05 pid 32511 countdown after waiting: 0
+1798061456.05 pid 32511 countdown finished
+1798061456.54 pid 32511 countdown before waiting: 0
+1798061456.54 pid 32511 countdown after waiting: 0
+1798061456.54 pid 32511 countdown finished
+1798061464.88 pid 32511 countdown before waiting: 0
+1798061464.90 pid 32511 countdown after waiting: 0
+1798061465.10 pid 32511 countdown finished
+1798061465.10 pid 32511 countdown before waiting: 1
+1798061465.12 pid 32511 countdown after waiting: 1
+1798061465.13 pid 32511 countdown finished
+1798061467.53 pid 32511 countdown before waiting: 1
+1798061467.53 pid 32511 countdown after waiting: 1
+1798061467.70 pid 32511 countdown finished
+1798061479.21 pid 33479 countdown before waiting: 0
+1798061479.22 pid 33479 countdown after waiting: 0
+1798061479.22 pid 33479 countdown finished
+1798061479.23 pid 33479 countdown before waiting: 0
+1798061479.24 pid 33479 countdown after waiting: 0
+1798061479.24 pid 33479 countdown finished
+1798061479.62 pid 33479 countdown before waiting: 0
+1798061479.62 pid 33479 countdown after waiting: 0
+1798061479.62 pid 33479 countdown finished

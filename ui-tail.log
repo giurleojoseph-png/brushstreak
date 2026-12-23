@@ -1,0 +1,817 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project BrushStreak.xcodeproj -scheme BrushStreak -destination id=364BE462-64FB-4DF8-8207-68405537E436 -derivedDataPath dd -configuration Release ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG "-only-testing:BrushStreakUITests" -resultBundlePath ui.xcresult test-without-building
+
+Build settings from command line:
+    ENABLE_TESTABILITY = YES
+    ONLY_ACTIVE_ARCH = YES
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+
+Writing result bundle at path:
+	/Users/runner/work/brushstreak/brushstreak/ui.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:364BE462-64FB-4DF8-8207-68405537E436, OS:26.2, name:iPhone 17 Pro }
+2026-12-23 21:23:02.212954+0000 BrushStreakUITests-Runner[11281:37439] [Default] Running tests...
+2026-12-23 21:23:04.112255+0000 BrushStreakUITests-Runner[11281:37557] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 21:23:05.987943+0000 BrushStreakUITests-Runner[11281:37557] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-23 21:23:10.323.
+Test Suite 'BrushStreakUITests.xctest' started at 2026-12-23 21:23:10.325.
+Test Suite 'FlowTests' started at 2026-12-23 21:23:10.326.
+Test Case '-[BrushStreakUITests.FlowTests testLockScreenCountdown]' started.
+    t =     0.00s Start Test at 2026-12-23 21:23:10.327
+    t =     0.68s Set Up
+    t =     0.69s Open com.example.brushstreak
+    t =     0.69s     Launch com.example.brushstreak
+    t =     8.97s         Setting up automation session
+    t =    10.49s         Wait for com.example.brushstreak to idle
+    t =    12.39s Waiting 15.0s for "Get started" Button to exist
+    t =    13.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Get started" Button`
+    t =    13.43s         Checking existence of `"Get started" Button`
+    t =    13.50s Tap "Get started" Button
+    t =    13.50s     Wait for com.example.brushstreak to idle
+    t =    13.50s     Find the "Get started" Button
+    t =    13.51s     Check for interrupting elements affecting "Get started" Button
+    t =    13.58s     Synthesize event
+    t =    14.01s     Wait for com.example.brushstreak to idle
+    t =    14.02s Waiting 15.0s for "Continue" Button to exist
+    t =    15.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Continue" Button`
+    t =    15.06s         Checking existence of `"Continue" Button`
+    t =    15.09s Tap "Continue" Button
+    t =    15.09s     Wait for com.example.brushstreak to idle
+    t =    15.09s     Find the "Continue" Button
+    t =    15.11s     Check for interrupting elements affecting "Continue" Button
+    t =    15.15s     Synthesize event
+    t =    15.46s     Wait for com.example.brushstreak to idle
+    t =    15.46s Waiting 15.0s for "Not now" Button to exist
+    t =    16.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    16.49s         Checking existence of `"Not now" Button`
+    t =    16.57s Tap "Not now" Button
+    t =    16.57s     Wait for com.example.brushstreak to idle
+    t =    16.58s     Find the "Not now" Button
+    t =    16.62s     Check for interrupting elements affecting "Not now" Button
+    t =    16.66s     Synthesize event
+    t =    16.96s     Wait for com.example.brushstreak to idle
+    t =    16.96s Waiting 15.0s for "Turn on reminders" Button to exist
+    t =    18.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Turn on reminders" Button`
+    t =    18.00s         Checking existence of `"Turn on reminders" Button`
+    t =    18.05s Tap "Not now" Button
+    t =    18.05s     Wait for com.example.brushstreak to idle
+    t =    18.05s     Find the "Not now" Button
+    t =    18.08s     Check for interrupting elements affecting "Not now" Button
+    t =    18.11s     Synthesize event
+    t =    18.40s     Wait for com.example.brushstreak to idle
+    t =    18.81s Waiting 15.0s for "Morning brush" Button to exist
+    t =    19.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Morning brush" Button`
+    t =    19.90s         Checking existence of `"Morning brush" Button`
+    t =    23.06s Pressing Home button
+    t =    25.23s Added attachment named 'lock-0-home-1s'
+    t =    29.53s Added attachment named 'lock-0-home-5s'
+    t =    29.53s Requesting snapshot of accessibility hierarchy for app with pid 4639
+    t =    30.27s Requesting snapshot of accessibility hierarchy for app with pid 4639
+    t =    30.46s Added attachment named 'home-tree'
+    t =    30.46s Terminate com.example.brushstreak:11797
+    t =    31.50s Pressing lock button
+    t =    35.50s Pressing lock button
+    t =    38.55s Added attachment named 'lock-1-screen'
+    t =    38.56s Waiting 120.0s for "Allow" Button to exist
+    t =    39.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    39.66s         Checking existence of `"Allow" Button`
+    t =    40.32s Tap "Allow" Button
+    t =    40.33s     Wait for com.apple.springboard to idle
+    t =    40.34s     Find the "Allow" Button
+    t =    40.49s     Check for interrupting elements affecting "swipe-action-button-identifier" Button
+    t =    40.67s     Synthesize event
+    t =    41.12s     Wait for com.apple.springboard to idle
+    t =    42.21s Waiting 30.0s for "Brush" Button to exist
+    t =    43.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Brush" Button`
+    t =    43.30s         Checking existence of `"Brush" Button`
+    t =    43.51s Tap "Brush" Button
+    t =    43.51s     Wait for com.apple.springboard to idle
+    t =    43.53s     Find the "Brush" Button
+    t =    43.64s     Check for interrupting elements affecting "Brush" Button
+    t =    43.71s     Synthesize event
+    t =    44.13s     Wait for com.apple.springboard to idle
+    t =    44.24s Waiting 60.0s for Any (First Match) to exist
+    t =    45.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.26s         Checking existence of `Any (First Match)`
+    t =    45.69s         Capturing element debug description
+    t =    46.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.33s         Checking existence of `Any (First Match)`
+    t =    46.61s         Capturing element debug description
+    t =    47.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.34s         Checking existence of `Any (First Match)`
+    t =    47.54s         Capturing element debug description
+    t =    48.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.28s         Checking existence of `Any (First Match)`
+    t =    48.56s         Capturing element debug description
+    t =    49.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.27s         Checking existence of `Any (First Match)`
+    t =    49.65s         Capturing element debug description
+    t =    50.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.42s         Checking existence of `Any (First Match)`
+    t =    50.83s         Capturing element debug description
+    t =    51.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.26s         Checking existence of `Any (First Match)`
+    t =    51.77s         Capturing element debug description
+    t =    52.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    52.29s         Checking existence of `Any (First Match)`
+    t =    52.70s         Capturing element debug description
+    t =    53.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    53.33s         Checking existence of `Any (First Match)`
+    t =    53.58s         Capturing element debug description
+    t =    54.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.32s         Checking existence of `Any (First Match)`
+    t =    54.89s Added attachment named 'seconds-until-brushed'
+    t =    55.20s Added attachment named 'lock-2-brushed'
+    t =    55.21s Tap "Floss" Button
+    t =    55.21s     Wait for com.apple.springboard to idle
+    t =    55.22s     Find the "Floss" Button
+    t =    55.31s     Check for interrupting elements affecting "Floss" Button
+    t =    55.39s     Synthesize event
+    t =    55.73s     Wait for com.apple.springboard to idle
+    t =    56.81s Checking `Expect predicate `exists == 0` for object Any (First Match)`
+    t =    56.81s     Checking existence of `Any (First Match)`
+    t =    57.02s     Capturing element debug description
+    t =    57.79s Checking `Expect predicate `exists == 0` for object Any (First Match)`
+    t =    57.79s     Checking existence of `Any (First Match)`
+    t =    58.01s     Capturing element debug description
+    t =    58.77s Checking `Expect predicate `exists == 0` for object Any (First Match)`
+    t =    58.77s     Checking existence of `Any (First Match)`
+    t =    59.24s Added attachment named 'lock-3-finished'
+    t =   149.42s Added attachment named 'lock-button'
+    t =   149.43s Open com.example.brushstreak
+    t =   149.44s     Launch com.example.brushstreak
+    t =   149.44s         Terminate com.example.brushstreak:12897
+    t =   154.45s         Setting up automation session
+    t =   158.36s         Wait for com.example.brushstreak to idle
+    t =   161.65s Waiting 15.0s for Button (First Match) to exist
+    t =   162.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   162.69s         Checking existence of `Button (First Match)`
+    t =   163.09s Added attachment named 'lock-4-app'
+    t =   163.10s Tear Down
+Test Case '-[BrushStreakUITests.FlowTests testLockScreenCountdown]' passed (164.674 seconds).
+Test Case '-[BrushStreakUITests.FlowTests testTimer]' started.
+    t =     0.00s Start Test at 2026-12-23 21:25:55.003
+    t =     0.08s Set Up
+    t =     0.08s Open com.example.brushstreak
+    t =     0.08s     Launch com.example.brushstreak
+    t =     0.08s         Terminate com.example.brushstreak:18017
+    t =     2.18s         Setting up automation session
+    t =     3.95s         Wait for com.example.brushstreak to idle
+    t =     6.13s Waiting 15.0s for "Night brush" Button to exist
+    t =     7.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Night brush" Button`
+    t =     7.14s         Checking existence of `"Night brush" Button`
+    t =     7.31s Open com.example.brushstreak
+    t =     7.31s     Launch com.example.brushstreak
+    t =     7.31s         Terminate com.example.brushstreak:18314
+    t =     8.91s         Setting up automation session
+    t =    10.36s         Wait for com.example.brushstreak to idle
+    t =    12.37s Waiting 15.0s for "Start two-minute brush" Button to exist
+    t =    13.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Start two-minute brush" Button`
+    t =    13.41s         Checking existence of `"Start two-minute brush" Button`
+    t =    13.54s Tap "Start two-minute brush" Button
+    t =    13.54s     Wait for com.example.brushstreak to idle
+    t =    13.54s     Find the "Start two-minute brush" Button
+    t =    13.60s     Check for interrupting elements affecting "Start two-minute brush" Button
+    t =    13.67s     Synthesize event
+    t =    14.00s     Wait for com.example.brushstreak to idle
+    t =    14.57s Waiting 15.0s for "Start" Button to exist
+    t =    15.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Start" Button`
+    t =    15.63s         Checking existence of `"Start" Button`
+    t =    15.71s Tap "Start" Button
+    t =    15.71s     Wait for com.example.brushstreak to idle
+    t =    15.72s     Find the "Start" Button
+    t =    15.77s     Check for interrupting elements affecting "Start" Button
+    t =    15.82s     Synthesize event
+    t =    16.11s     Wait for com.example.brushstreak to idle
+    t =    16.12s Waiting 15.0s for "Pause" Button to exist
+    t =    17.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =    17.18s         Checking existence of `"Pause" Button`
+    t =    17.29s Tap "Pause" Button
+    t =    17.29s     Wait for com.example.brushstreak to idle
+    t =    17.31s     Find the "Pause" Button
+    t =    17.41s     Check for interrupting elements affecting "Pause" Button
+    t =    17.50s     Synthesize event
+    t =    17.80s     Wait for com.example.brushstreak to idle
+    t =    17.81s Waiting 15.0s for "Resume" Button to exist
+    t =    18.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Resume" Button`
+    t =    18.86s         Checking existence of `"Resume" Button`
+    t =    18.92s Tap "Resume" Button
+    t =    18.92s     Wait for com.example.brushstreak to idle
+    t =    18.92s     Find the "Resume" Button
+    t =    18.96s     Check for interrupting elements affecting "Resume" Button
+    t =    19.02s     Synthesize event
+    t =    19.32s     Wait for com.example.brushstreak to idle
+    t =    19.54s Added attachment named 'timer-running'
+    t =    19.54s Waiting 135.0s for "Done" Button to exist
+    t =    20.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    20.58s         Checking existence of `"Done" Button`
+    t =    20.65s         Capturing element debug description
+    t =    21.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    21.57s         Checking existence of `"Done" Button`
+    t =    21.64s         Capturing element debug description
+    t =    22.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    22.55s         Checking existence of `"Done" Button`
+    t =    22.60s         Capturing element debug description
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    23.55s         Checking existence of `"Done" Button`
+    t =    23.61s         Capturing element debug description
+    t =    24.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    24.57s         Checking existence of `"Done" Button`
+    t =    24.62s         Capturing element debug description
+    t =    25.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    25.57s         Checking existence of `"Done" Button`
+    t =    25.64s         Capturing element debug description
+    t =    26.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    26.57s         Checking existence of `"Done" Button`
+    t =    26.63s         Capturing element debug description
+    t =    27.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    27.57s         Checking existence of `"Done" Button`
+    t =    27.66s         Capturing element debug description
+    t =    28.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    28.60s         Checking existence of `"Done" Button`
+    t =    28.66s         Capturing element debug description
+    t =    29.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    29.61s         Checking existence of `"Done" Button`
+    t =    29.66s         Capturing element debug description
+    t =    30.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    30.59s         Checking existence of `"Done" Button`
+    t =    30.65s         Capturing element debug description
+    t =    31.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    31.57s         Checking existence of `"Done" Button`
+    t =    31.65s         Capturing element debug description
+    t =    32.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    32.60s         Checking existence of `"Done" Button`
+    t =    32.69s         Capturing element debug description
+    t =    33.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    33.55s         Checking existence of `"Done" Button`
+    t =    33.62s         Capturing element debug description
+    t =    34.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    34.57s         Checking existence of `"Done" Button`
+    t =    34.74s         Capturing element debug description
+    t =    35.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    35.58s         Checking existence of `"Done" Button`
+    t =    35.65s         Capturing element debug description
+    t =    36.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    36.58s         Checking existence of `"Done" Button`
+    t =    36.63s         Capturing element debug description
+    t =    37.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    37.57s         Checking existence of `"Done" Button`
+    t =    37.64s         Capturing element debug description
+    t =    38.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    38.58s         Checking existence of `"Done" Button`
+    t =    38.64s         Capturing element debug description
+    t =    39.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    39.58s         Checking existence of `"Done" Button`
+    t =    39.62s         Capturing element debug description
+    t =    40.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    40.58s         Checking existence of `"Done" Button`
+    t =    40.65s         Capturing element debug description
+    t =    41.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    41.61s         Checking existence of `"Done" Button`
+    t =    41.74s         Capturing element debug description
+    t =    42.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    42.58s         Checking existence of `"Done" Button`
+    t =    42.66s         Capturing element debug description
+    t =    43.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    43.60s         Checking existence of `"Done" Button`
+    t =    43.67s         Capturing element debug description
+    t =    44.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    44.61s         Checking existence of `"Done" Button`
+    t =    44.73s         Capturing element debug description
+    t =    45.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    45.56s         Checking existence of `"Done" Button`
+    t =    45.63s         Capturing element debug description
+    t =    46.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    46.57s         Checking existence of `"Done" Button`
+    t =    46.61s         Capturing element debug description
+    t =    47.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    47.56s         Checking existence of `"Done" Button`
+    t =    47.63s         Capturing element debug description
+    t =    48.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    48.63s         Checking existence of `"Done" Button`
+    t =    48.67s         Capturing element debug description
+    t =    49.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    49.61s         Checking existence of `"Done" Button`
+    t =    49.67s         Capturing element debug description
+    t =    50.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    50.60s         Checking existence of `"Done" Button`
+    t =    50.66s         Capturing element debug description
+    t =    51.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    51.60s         Checking existence of `"Done" Button`
+    t =    51.65s         Capturing element debug description
+    t =    52.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    52.57s         Checking existence of `"Done" Button`
+    t =    52.61s         Capturing element debug description
+    t =    53.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    53.56s         Checking existence of `"Done" Button`
+    t =    53.60s         Capturing element debug description
+    t =    54.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    54.57s         Checking existence of `"Done" Button`
+    t =    54.61s         Capturing element debug description
+    t =    55.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    55.65s         Checking existence of `"Done" Button`
+    t =    55.68s         Capturing element debug description
+    t =    56.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    56.61s         Checking existence of `"Done" Button`
+    t =    56.66s         Capturing element debug description
+    t =    57.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    57.61s         Checking existence of `"Done" Button`
+    t =    57.66s         Capturing element debug description
+    t =    58.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    58.61s         Checking existence of `"Done" Button`
+    t =    58.65s         Capturing element debug description
+    t =    59.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    59.60s         Checking existence of `"Done" Button`
+    t =    59.66s         Capturing element debug description
+    t =    60.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    60.57s         Checking existence of `"Done" Button`
+    t =    60.65s         Capturing element debug description
+    t =    61.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    61.60s         Checking existence of `"Done" Button`
+    t =    61.67s         Capturing element debug description
+    t =    62.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    62.62s         Checking existence of `"Done" Button`
+    t =    62.68s         Capturing element debug description
+    t =    63.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    63.63s         Checking existence of `"Done" Button`
+    t =    63.69s         Capturing element debug description
+    t =    64.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    64.63s         Checking existence of `"Done" Button`
+    t =    64.95s         Capturing element debug description
+    t =    65.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    65.57s         Checking existence of `"Done" Button`
+    t =    65.62s         Capturing element debug description
+    t =    66.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    66.64s         Checking existence of `"Done" Button`
+    t =    66.68s         Capturing element debug description
+    t =    67.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    67.63s         Checking existence of `"Done" Button`
+    t =    67.67s         Capturing element debug description
+    t =    68.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    68.63s         Checking existence of `"Done" Button`
+    t =    68.68s         Capturing element debug description
+    t =    69.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    69.61s         Checking existence of `"Done" Button`
+    t =    69.66s         Capturing element debug description
+    t =    70.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    70.63s         Checking existence of `"Done" Button`
+    t =    70.67s         Capturing element debug description
+    t =    71.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    71.62s         Checking existence of `"Done" Button`
+    t =    71.66s         Capturing element debug description
+    t =    72.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    72.59s         Checking existence of `"Done" Button`
+    t =    72.65s         Capturing element debug description
+    t =    73.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    73.61s         Checking existence of `"Done" Button`
+    t =    73.65s         Capturing element debug description
+    t =    74.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    74.60s         Checking existence of `"Done" Button`
+    t =    74.68s         Capturing element debug description
+    t =    75.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    75.64s         Checking existence of `"Done" Button`
+    t =    75.68s         Capturing element debug description
+    t =    76.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    76.64s         Checking existence of `"Done" Button`
+    t =    76.71s         Capturing element debug description
+    t =    77.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    77.65s         Checking existence of `"Done" Button`
+    t =    77.69s         Capturing element debug description
+    t =    78.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    78.63s         Checking existence of `"Done" Button`
+    t =    78.70s         Capturing element debug description
+    t =    79.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    79.64s         Checking existence of `"Done" Button`
+    t =    79.71s         Capturing element debug description
+    t =    80.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    80.65s         Checking existence of `"Done" Button`
+    t =    80.69s         Capturing element debug description
+    t =    81.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    81.62s         Checking existence of `"Done" Button`
+    t =    81.67s         Capturing element debug description
+    t =    82.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    82.66s         Checking existence of `"Done" Button`
+    t =    83.02s         Capturing element debug description
+    t =    83.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    83.66s         Checking existence of `"Done" Button`
+    t =    83.83s         Capturing element debug description
+    t =    84.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    84.65s         Checking existence of `"Done" Button`
+    t =    84.77s         Capturing element debug description
+    t =    85.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    85.60s         Checking existence of `"Done" Button`
+    t =    85.64s         Capturing element debug description
+    t =    86.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    86.59s         Checking existence of `"Done" Button`
+    t =    86.63s         Capturing element debug description
+    t =    87.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    87.58s         Checking existence of `"Done" Button`
+    t =    87.64s         Capturing element debug description
+    t =    88.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    88.58s         Checking existence of `"Done" Button`
+    t =    88.62s         Capturing element debug description
+    t =    89.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    89.66s         Checking existence of `"Done" Button`
+    t =    89.71s         Capturing element debug description
+    t =    90.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    90.65s         Checking existence of `"Done" Button`
+    t =    90.69s         Capturing element debug description
+    t =    91.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    91.63s         Checking existence of `"Done" Button`
+    t =    91.72s         Capturing element debug description
+    t =    92.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    92.67s         Checking existence of `"Done" Button`
+    t =    92.75s         Capturing element debug description
+    t =    93.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    93.59s         Checking existence of `"Done" Button`
+    t =    93.65s         Capturing element debug description
+    t =    94.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    94.58s         Checking existence of `"Done" Button`
+    t =    94.64s         Capturing element debug description
+    t =    95.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    95.58s         Checking existence of `"Done" Button`
+    t =    95.64s         Capturing element debug description
+    t =    96.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    96.65s         Checking existence of `"Done" Button`
+    t =    96.72s         Capturing element debug description
+    t =    97.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    97.65s         Checking existence of `"Done" Button`
+    t =    97.68s         Capturing element debug description
+    t =    98.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    98.63s         Checking existence of `"Done" Button`
+    t =    98.69s         Capturing element debug description
+    t =    99.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    99.65s         Checking existence of `"Done" Button`
+    t =    99.69s         Capturing element debug description
+    t =   100.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   100.64s         Checking existence of `"Done" Button`
+    t =   100.68s         Capturing element debug description
+    t =   101.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   101.63s         Checking existence of `"Done" Button`
+    t =   101.68s         Capturing element debug description
+    t =   102.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   102.63s         Checking existence of `"Done" Button`
+    t =   102.69s         Capturing element debug description
+    t =   103.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   103.66s         Checking existence of `"Done" Button`
+    t =   103.81s         Capturing element debug description
+    t =   104.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   104.61s         Checking existence of `"Done" Button`
+    t =   104.67s         Capturing element debug description
+    t =   105.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   105.62s         Checking existence of `"Done" Button`
+    t =   105.68s         Capturing element debug description
+    t =   106.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   106.61s         Checking existence of `"Done" Button`
+    t =   106.66s         Capturing element debug description
+    t =   107.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   107.61s         Checking existence of `"Done" Button`
+    t =   107.67s         Capturing element debug description
+    t =   108.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   108.62s         Checking existence of `"Done" Button`
+    t =   108.68s         Capturing element debug description
+    t =   109.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   109.61s         Checking existence of `"Done" Button`
+    t =   109.66s         Capturing element debug description
+    t =   110.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   110.61s         Checking existence of `"Done" Button`
+    t =   110.70s         Capturing element debug description
+    t =   111.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   111.66s         Checking existence of `"Done" Button`
+    t =   111.70s         Capturing element debug description
+    t =   112.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   112.66s         Checking existence of `"Done" Button`
+    t =   112.69s         Capturing element debug description
+    t =   113.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   113.63s         Checking existence of `"Done" Button`
+    t =   113.68s         Capturing element debug description
+    t =   114.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   114.64s         Checking existence of `"Done" Button`
+    t =   114.69s         Capturing element debug description
+    t =   115.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   115.64s         Checking existence of `"Done" Button`
+    t =   115.68s         Capturing element debug description
+    t =   116.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   116.62s         Checking existence of `"Done" Button`
+    t =   116.80s         Capturing element debug description
+    t =   117.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   117.64s         Checking existence of `"Done" Button`
+    t =   117.69s         Capturing element debug description
+    t =   118.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   118.64s         Checking existence of `"Done" Button`
+    t =   118.68s         Capturing element debug description
+    t =   119.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   119.64s         Checking existence of `"Done" Button`
+    t =   119.68s         Capturing element debug description
+    t =   120.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   120.62s         Checking existence of `"Done" Button`
+    t =   120.66s         Capturing element debug description
+    t =   121.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   121.59s         Checking existence of `"Done" Button`
+    t =   121.67s         Capturing element debug description
+    t =   122.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   122.59s         Checking existence of `"Done" Button`
+    t =   122.65s         Capturing element debug description
+    t =   123.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   123.60s         Checking existence of `"Done" Button`
+    t =   123.64s         Capturing element debug description
+    t =   124.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   124.67s         Checking existence of `"Done" Button`
+    t =   124.87s         Capturing element debug description
+    t =   125.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   125.69s         Checking existence of `"Done" Button`
+    t =   125.89s         Capturing element debug description
+    t =   126.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   126.62s         Checking existence of `"Done" Button`
+    t =   126.70s         Capturing element debug description
+    t =   127.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   127.65s         Checking existence of `"Done" Button`
+    t =   127.70s         Capturing element debug description
+    t =   128.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   128.65s         Checking existence of `"Done" Button`
+    t =   128.71s         Capturing element debug description
+    t =   129.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   129.64s         Checking existence of `"Done" Button`
+    t =   129.69s         Capturing element debug description
+    t =   130.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   130.62s         Checking existence of `"Done" Button`
+    t =   130.66s         Capturing element debug description
+    t =   131.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   131.60s         Checking existence of `"Done" Button`
+    t =   131.66s         Capturing element debug description
+    t =   132.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   132.61s         Checking existence of `"Done" Button`
+    t =   132.72s         Capturing element debug description
+    t =   133.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   133.67s         Checking existence of `"Done" Button`
+    t =   133.74s         Capturing element debug description
+    t =   134.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   134.67s         Checking existence of `"Done" Button`
+    t =   134.71s         Capturing element debug description
+    t =   135.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   135.65s         Checking existence of `"Done" Button`
+    t =   135.68s         Capturing element debug description
+    t =   136.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   136.63s         Checking existence of `"Done" Button`
+    t =   136.73s         Capturing element debug description
+    t =   137.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   137.64s         Checking existence of `"Done" Button`
+    t =   138.15s Added attachment named 'timer-finished'
+    t =   138.16s Tap "Done" Button
+    t =   138.16s     Wait for com.example.brushstreak to idle
+    t =   138.17s     Find the "Done" Button
+    t =   138.25s     Check for interrupting elements affecting "Done" Button
+    t =   138.50s     Synthesize event
+    t =   138.88s     Wait for com.example.brushstreak to idle
+    t =   139.24s Waiting 15.0s for "Morning brush" Button to exist
+    t =   140.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Morning brush" Button`
+    t =   140.29s         Checking existence of `"Morning brush" Button`
+    t =   140.33s Find the "Morning brush" Button
+    t =   140.37s Tear Down
+Test Case '-[BrushStreakUITests.FlowTests testTimer]' passed (140.878 seconds).
+Test Case '-[BrushStreakUITests.FlowTests testWholeDay]' started.
+    t =     0.00s Start Test at 2026-12-23 21:28:15.882
+    t =     0.08s Set Up
+    t =     0.08s Open com.example.brushstreak
+    t =     0.08s     Launch com.example.brushstreak
+    t =     0.08s         Terminate com.example.brushstreak:18801
+    t =     2.19s         Setting up automation session
+    t =     4.36s         Wait for com.example.brushstreak to idle
+    t =     6.27s Waiting 15.0s for "Get started" Button to exist
+    t =     7.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Get started" Button`
+    t =     7.29s         Checking existence of `"Get started" Button`
+    t =     7.34s Tap "Get started" Button
+    t =     7.34s     Wait for com.example.brushstreak to idle
+    t =     7.35s     Find the "Get started" Button
+    t =     7.36s     Check for interrupting elements affecting "Get started" Button
+    t =     7.38s     Synthesize event
+    t =     7.69s     Wait for com.example.brushstreak to idle
+    t =     7.69s Waiting 15.0s for "Continue" Button to exist
+    t =     8.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Continue" Button`
+    t =     8.73s         Checking existence of `"Continue" Button`
+    t =     8.77s Tap "Continue" Button
+    t =     8.77s     Wait for com.example.brushstreak to idle
+    t =     8.77s     Find the "Continue" Button
+    t =     8.78s     Check for interrupting elements affecting "Continue" Button
+    t =     8.80s     Synthesize event
+    t =     9.09s     Wait for com.example.brushstreak to idle
+    t =     9.20s Added attachment named '1-sleep-step'
+    t =     9.20s Waiting 15.0s for "Connect Apple Health" Button to exist
+    t =    10.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Connect Apple Health" Button`
+    t =    10.25s         Checking existence of `"Connect Apple Health" Button`
+    t =    10.28s Tap "Connect Apple Health" Button
+    t =    10.28s     Wait for com.example.brushstreak to idle
+    t =    10.29s     Find the "Connect Apple Health" Button
+    t =    10.31s     Check for interrupting elements affecting "Connect Apple Health" Button
+    t =    10.33s     Synthesize event
+    t =    10.62s     Wait for com.example.brushstreak to idle
+    t =    10.63s Waiting 20.0s for Any (First Match) to exist
+    t =    11.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.67s         Checking existence of `Any (First Match)`
+    t =    11.84s         Capturing element debug description
+    t =    12.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.67s         Checking existence of `Any (First Match)`
+    t =    13.25s Tap Any (First Match)
+    t =    13.25s     Wait for com.example.brushstreak to idle
+    t =    13.25s     Find the Any (First Match)
+    t =    13.32s     Check for interrupting elements affecting "Turn On All" StaticText
+    t =    13.41s     Synthesize event
+    t =    13.71s     Wait for com.example.brushstreak to idle
+    t =    13.83s Added attachment named 'health-permission'
+    t =    13.83s Waiting 4.0s for "Allow" Button to exist
+    t =    14.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    14.88s         Checking existence of `"Allow" Button`
+    t =    14.95s Find the "Allow" Button
+    t =    15.00s Tap "UIA.Health.Allow.Button" Button
+    t =    15.00s     Wait for com.example.brushstreak to idle
+    t =    15.00s     Find the "UIA.Health.Allow.Button" Button
+    t =    15.05s     Check for interrupting elements affecting "UIA.Health.Allow.Button" Button
+    t =    15.08s     Synthesize event
+    t =    15.39s     Wait for com.example.brushstreak to idle
+    t =    15.43s Waiting 40.0s for "Turn on reminders" Button to exist
+    t =    16.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Turn on reminders" Button`
+    t =    16.45s         Checking existence of `"Turn on reminders" Button`
+    t =    16.59s Added attachment named '2-reminder-step'
+    t =    16.59s Tap "Turn on reminders" Button
+    t =    16.59s     Wait for com.example.brushstreak to idle
+    t =    16.59s     Find the "Turn on reminders" Button
+    t =    16.62s     Check for interrupting elements affecting "Turn on reminders" Button
+    t =    16.64s     Synthesize event
+    t =    16.95s     Wait for com.example.brushstreak to idle
+    t =    16.97s Waiting 15.0s for "Allow" Button to exist
+    t =    18.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    18.03s         Checking existence of `"Allow" Button`
+    t =    18.10s Tap "Allow" Button
+    t =    18.10s     Wait for com.apple.springboard to idle
+    t =    18.11s     Find the "Allow" Button
+    t =    18.14s     Check for interrupting elements affecting "Allow" Button
+    t =    18.18s     Synthesize event
+    t =    18.48s     Wait for com.apple.springboard to idle
+    t =    18.72s Waiting 20.0s for "Morning brush" Button to exist
+    t =    19.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Morning brush" Button`
+    t =    19.76s         Checking existence of `"Morning brush" Button`
+    t =    19.92s Waiting 15.0s for Button (First Match) to exist
+    t =    21.01s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.01s         Checking existence of `Button (First Match)`
+    t =    21.17s Checking existence of `"I just woke up" Button`
+    t =    21.40s Added attachment named '3-today'
+    t =    21.40s Tap "Settings" Button
+    t =    21.40s     Wait for com.example.brushstreak to idle
+    t =    21.40s     Find the "Settings" Button
+    t =    21.54s     Check for interrupting elements affecting "slider.horizontal.3" Button
+    t =    21.70s     Synthesize event
+    t =    22.09s     Wait for com.example.brushstreak to idle
+    t =    24.51s Added attachment named '4-settings'
+    t =    24.51s Waiting 10.0s for "Nights found" StaticText to exist
+    t =    25.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Nights found" StaticText`
+    t =    25.55s         Checking existence of `"Nights found" StaticText`
+    t =    25.71s Checking existence of `"8" StaticText`
+    t =    25.76s Checking existence of `"Nights found, 8" StaticText`
+    t =    25.83s Find the "Send a test in 10 seconds" Button
+    t =    26.89s     Find the "Send a test in 10 seconds" Button (retry 1)
+    t =    27.97s     Find the "Send a test in 10 seconds" Button (retry 2)
+    t =    28.05s Swipe up Target Application 'com.example.brushstreak'
+    t =    28.05s     Wait for com.example.brushstreak to idle
+    t =    28.06s     Find the Target Application 'com.example.brushstreak'
+    t =    28.11s     Check for interrupting elements affecting "BrushStreak" Application
+    t =    28.17s     Synthesize event
+    t =    28.61s     Wait for com.example.brushstreak to idle
+    t =    30.75s Find the "Send a test in 10 seconds" Button
+    t =    32.18s     Find the "Send a test in 10 seconds" Button (retry 1)
+    t =    33.28s     Find the "Send a test in 10 seconds" Button (retry 2)
+    t =    33.39s Swipe up Target Application 'com.example.brushstreak'
+    t =    33.40s     Wait for com.example.brushstreak to idle
+    t =    33.40s     Find the Target Application 'com.example.brushstreak'
+    t =    33.46s     Check for interrupting elements affecting "BrushStreak" Application
+    t =    33.55s     Synthesize event
+    t =    34.03s     Wait for com.example.brushstreak to idle
+    t =    34.84s Find the "Send a test in 10 seconds" Button
+    t =    35.00s Find the "Send a test in 10 seconds" Button
+    t =    35.13s Find the "Send a test in 10 seconds" Button
+    t =    35.25s Find the "Send a test in 10 seconds" Button
+    t =    35.61s Added attachment named '5-settings-bottom'
+    t =    35.61s Waiting 15.0s for "Send a test in 10 seconds" Button to exist
+    t =    36.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Send a test in 10 seconds" Button`
+    t =    36.68s         Checking existence of `"Send a test in 10 seconds" Button`
+    t =    36.84s Tap "Send a test in 10 seconds" Button
+    t =    36.84s     Wait for com.example.brushstreak to idle
+    t =    36.84s     Find the "Send a test in 10 seconds" Button
+    t =    36.98s     Check for interrupting elements affecting "Send a test in 10 seconds" Button
+    t =    37.09s     Synthesize event
+    t =    37.40s     Wait for com.example.brushstreak to idle
+    t =    37.69s Pressing Home button
+    t =    38.27s Terminate com.example.brushstreak:25956
+    t =    41.28s Waiting 25.0s for Any (First Match) to exist
+    t =    42.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.34s         Checking existence of `Any (First Match)`
+    t =    42.67s         Capturing element debug description
+    t =    43.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.29s         Checking existence of `Any (First Match)`
+    t =    43.69s         Capturing element debug description
+    t =    44.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.31s         Checking existence of `Any (First Match)`
+    t =    44.70s         Capturing element debug description
+    t =    45.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.34s         Checking existence of `Any (First Match)`
+    t =    45.60s         Capturing element debug description
+    t =    46.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.32s         Checking existence of `Any (First Match)`
+    t =    46.67s         Capturing element debug description
+    t =    47.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.29s         Checking existence of `Any (First Match)`
+    t =    47.54s         Capturing element debug description
+    t =    48.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.37s         Checking existence of `Any (First Match)`
+    t =    49.35s Added attachment named '6-notification'
+    t =    49.37s Press Any (First Match) for 1.5 seconds
+    t =    49.37s     Wait for com.apple.springboard to idle
+    t =    49.70s     Find the Any (First Match)
+    t =    49.89s     Check for interrupting elements affecting "NotificationShortLookView" BannerNotification
+    t =    50.05s     Synthesize event
+    t =    53.05s     Wait for com.apple.springboard to idle
+    t =    54.27s Added attachment named '7-notification-open'
+    t =    54.27s Waiting 10.0s for "Both done" Button to exist
+    t =    55.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Both done" Button`
+    t =    55.31s         Checking existence of `"Both done" Button`
+    t =    55.43s Tap "Both done" Button
+    t =    55.43s     Wait for com.apple.springboard to idle
+    t =    55.43s     Find the "Both done" Button
+    t =    55.51s     Check for interrupting elements affecting "Both done" Button
+    t =    55.58s     Synthesize event
+    t =    55.88s     Wait for com.apple.springboard to idle
+    t =   147.18s Added attachment named 'notification-button'
+    t =   147.20s Open com.example.brushstreak
+    t =   147.21s     Launch com.example.brushstreak
+    t =   147.21s         Terminate com.example.brushstreak:27809
+    t =   151.12s         Setting up automation session
+    t =   156.15s         Wait for com.example.brushstreak to idle
+    t =   161.10s Waiting 15.0s for Button (First Match) to exist
+    t =   162.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   162.13s         Checking existence of `Button (First Match)`
+    t =   162.63s Added attachment named '8-after-notification'
+    t =   162.64s Tap "Night brush" Button
+    t =   162.64s     Wait for com.example.brushstreak to idle
+    t =   162.65s     Find the "Night brush" Button
+    t =   162.74s     Check for interrupting elements affecting "Night brush" Button
+    t =   162.84s     Synthesize event
+    t =   163.18s     Wait for com.example.brushstreak to idle
+    t =   166.20s Waiting 5.0s for "I'm going to bed now" Button to exist
+    t =   167.21s     Checking `Expect predicate `existsNoRetry == 1` for object "I'm going to bed now" Button`
+    t =   167.21s         Checking existence of `"I'm going to bed now" Button`
+    t =   167.64s Added attachment named '9-too-early'
+    t =   167.64s Tap "I'm going to bed now" Button
+    t =   167.64s     Wait for com.example.brushstreak to idle
+    t =   167.65s     Find the "I'm going to bed now" Button
+    t =   167.79s     Check for interrupting elements affecting "I'm going to bed now" Button
+    t =   167.90s     Synthesize event
+    t =   168.21s     Wait for com.example.brushstreak to idle
+    t =   169.85s Checking `Expect predicate `value BEGINSWITH "Done"` for object "Night brush" Button`
+    t =   169.87s     Find the "Night brush" Button
+    t =   170.62s Tap "Night floss" Button
+    t =   170.62s     Wait for com.example.brushstreak to idle
+    t =   170.64s     Find the "Night floss" Button
+    t =   171.04s     Check for interrupting elements affecting "Night floss" Button
+    t =   171.38s     Synthesize event
+    t =   171.76s     Wait for com.example.brushstreak to idle
+    t =   171.83s Checking existence of `"Perfect day, All four, all in time." StaticText`
+    t =   174.15s Waiting 8.0s for "Perfect day, All four, all in time." StaticText to exist
+    t =   175.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Perfect day, All four, all in time." StaticText`
+    t =   175.20s         Checking existence of `"Perfect day, All four, all in time." StaticText`
+    t =   175.69s Added attachment named '10-perfect-day'
+    t =   175.69s Checking existence of `"1-day streak" Any`
+    t =   176.23s Terminate com.example.brushstreak:32511
+    t =   179.24s Open com.example.brushstreak
+    t =   179.24s     Launch com.example.brushstreak
+    t =   180.25s         Setting up automation session
+    t =   182.15s         Wait for com.example.brushstreak to idle
+    t =   184.38s Waiting 10.0s for "1-day streak" Any to exist
+    t =   185.46s     Checking `Expect predicate `existsNoRetry == 1` for object "1-day streak" Any`
+    t =   185.46s         Checking existence of `"1-day streak" Any`
+    t =   185.57s Tap "History" Button
+    t =   185.57s     Wait for com.example.brushstreak to idle
+    t =   185.58s     Find the "History" Button
+    t =   185.63s     Check for interrupting elements affecting "History" Button
+    t =   185.68s     Synthesize event
+    t =   186.01s     Wait for com.example.brushstreak to idle
+    t =   188.20s Added attachment named '11-history'
+    t =   188.21s Tear Down
+Test Case '-[BrushStreakUITests.FlowTests testWholeDay]' passed (189.859 seconds).
+Test Suite 'FlowTests' passed at 2026-12-23 21:31:25.741.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 495.411 (495.416) seconds
+Test Suite 'BrushStreakUITests.xctest' passed at 2026-12-23 21:31:25.744.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 495.411 (495.419) seconds
+Test Suite 'All tests' passed at 2026-12-23 21:31:25.745.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 495.411 (495.422) seconds
+2026-12-23 21:31:28.022 xcodebuild[10612:35485] [MT] IDETestOperationsObserverDebug: 514.179 elapsed -- Testing started completed.
+2026-12-23 21:31:28.022 xcodebuild[10612:35485] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 21:31:28.022 xcodebuild[10612:35485] [MT] IDETestOperationsObserverDebug: 514.179 sec, +514.179 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/brushstreak/brushstreak/ui.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
