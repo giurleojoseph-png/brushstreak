@@ -2,3 +2,6 @@ commit 2bd33890e147ccd8b7aa7989f024a96dbccff03a
 Xcode 26.3 Build version 17C529  on { platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
 device build exit 0
 optimized simulator build exit 0
+unit tests exit 0: Executed 61 tests, with 0 failures (0 unexpected) in 32.140 (33.141) seconds
+robot tests exit 0: Executed 3 tests, with 0 failures (0 unexpected) in 528.474 (528.479) seconds
+finished

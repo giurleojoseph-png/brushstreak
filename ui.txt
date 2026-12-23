@@ -1,0 +1,4 @@
+Test Case '-[BrushStreakUITests.FlowTests testLockScreenCountdown]' passed (201.641 seconds).
+Test Case '-[BrushStreakUITests.FlowTests testTimer]' passed (148.891 seconds).
+Test Case '-[BrushStreakUITests.FlowTests testWholeDay]' passed (177.942 seconds).
+** TEST EXECUTE SUCCEEDED **
