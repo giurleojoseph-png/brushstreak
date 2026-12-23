@@ -15,6 +15,15 @@ final class SleepService {
     /// Shows Apple's permission screen the first time. Apple never tells an app whether reading
     /// was allowed, so an empty result later may mean "not allowed" or "no data".
     func requestAccess() async throws {
+        #if DEBUG
+        if let nights = Demo.sleepToSeed {
+            try await store.requestAuthorization(toShare: [sleepType], read: [sleepType])
+            try await store.save(nights.map {
+                HKCategorySample(type: sleepType, value: HKCategoryValueSleepAnalysis.asleepCore.rawValue, start: $0.start, end: $0.end)
+            })
+            return
+        }
+        #endif
         try await store.requestAuthorization(toShare: [], read: [sleepType])
     }
 

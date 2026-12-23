@@ -27,12 +27,31 @@ say "device build exit $?"
 problems out/device.log > out/device-problems.txt
 
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
-xcodebuild -project BrushStreak.xcodeproj -scheme BrushStreak -destination "id=$UDID" -derivedDataPath dd test > out/test.log 2>&1
-say "tests exit $?"
-problems out/test.log > out/test-problems.txt
-grep -E "Test Case .*(failed|passed)|Executed|Testing failed|\*\* TEST" out/test.log | sed -E 's/^.*Test Case/Test Case/' > out/tests.txt
-say "$(grep -E "Executed" out/tests.txt | tail -1 | xargs)"
-
+# Only the automated tests write to the simulator's Health app, so the shipped app never asks to.
+/usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string Automated tests add sample sleep." BrushStreak/Info.plist
+T="xcodebuild -project BrushStreak.xcodeproj -scheme BrushStreak -destination id=$UDID -derivedDataPath dd"
+$T build-for-testing > out/build.log 2>&1
+say "simulator build exit $?"
+problems out/build.log > out/test-problems.txt
+results() { grep -E "Test Case .*(failed|passed)|error: |\*\* TEST" "$1" | sed -E 's/^.*Test Case/Test Case/' | cut -c1-1500; }
+$T -only-testing:BrushStreakTests test-without-building > out/unit.log 2>&1
+say "unit tests exit $?: $(grep -E "Executed" out/unit.log | tail -1 | xargs)"
+results out/unit.log > out/unit.txt
+rm -rf ui.xcresult
+$T -only-testing:BrushStreakUITests -resultBundlePath ui.xcresult test-without-building > out/ui.log 2>&1
+say "robot tests exit $?: $(grep -E "Executed" out/ui.log | tail -1 | xargs)"
+results out/ui.log > out/ui.txt
+mkdir -p out/ui && xcrun xcresulttool export attachments --path ui.xcresult --output-path /tmp/att > /dev/null 2>&1
+python3 - <<'P'
+import json, os, re, subprocess
+try: m = json.load(open('/tmp/att/manifest.json'))
+except Exception as e: print('no attachments', e); m = []
+for t in m:
+    for a in t.get('attachments', []):
+        n = re.sub(r'_\d+_[0-9A-F-]{30,}', '', a.get('suggestedHumanReadableName', a['exportedFileName']))
+        f = '/tmp/att/' + a['exportedFileName']
+        if f.endswith('.png'): subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','85','-Z','1500',f,'--out','out/ui/'+os.path.splitext(n)[0]+'.jpg'], stdout=subprocess.DEVNULL)
+P
 APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/BrushStreak.app 2>/dev/null)
 if [ -n "$APP" ]; then
   xcrun simctl install "$UDID" "$APP"
@@ -49,5 +68,5 @@ if [ -n "$APP" ]; then
   for s in morning night nightlate history settings widgets nighttimer setup0; do shot "dark-$s" dark $s; done
 fi
 ls -t ~/Library/Logs/DiagnosticReports/BrushStreak* 2>/dev/null | head -3 | while read -r f; do cp "$f" out/; done
-tail -c 200000 out/device.log > out/device-tail.log; tail -c 300000 out/test.log > out/test-tail.log; rm -f out/device.log out/test.log
+for f in device build unit ui; do tail -c 150000 out/$f.log > out/$f-tail.log; rm -f out/$f.log; done
 cat out/summary.txt

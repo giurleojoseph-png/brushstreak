@@ -25,7 +25,7 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                if let icon { Image(systemName: icon) }
+                if let icon { Image(systemName: icon).accessibilityHidden(true) }
                 Text(title)
             }
             .font(.rounded(18, .bold))

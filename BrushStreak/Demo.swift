@@ -21,6 +21,15 @@ enum Demo {
 
     static var timerElapsed: TimeInterval? { name == "timer" ? 47 : nil }
 
+    /// Automated tests launch with `-seedSleep 40`: put eight nights into the simulator's Health
+    /// app, the last one ending 40 minutes ago, then read them back like real Fitbit data.
+    static var sleepToSeed: [DateInterval]? {
+        let minutes = UserDefaults.standard.integer(forKey: "seedSleep")
+        guard minutes > 0 else { return nil }
+        let up = Date().addingTimeInterval(-Double(minutes) * 60)
+        return (0..<8).map { DateInterval(start: up.addingTimeInterval(-Double($0) * 86_400 - 7 * 3600), duration: 7 * 3600) }
+    }
+
     @MainActor
     static func model() -> AppModel? {
         guard let name else { return nil }

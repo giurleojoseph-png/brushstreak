@@ -174,6 +174,10 @@
 			isa = PBXBuildFile;
 			fileRef = 28EA3188F3340DC79F77AAEC;
 		};
+		D8A9CF318C8164FB117D688E = {
+			isa = PBXBuildFile;
+			fileRef = 1C380E8B434017EBF8ECD46A;
+		};
 		D8FA37D548BC0F50C9A59A77 = {
 			isa = PBXBuildFile;
 			fileRef = EC1BFE4FF1C7E49DB7BEB65B;
@@ -206,6 +210,13 @@
 			remoteInfo = BrushStreakWidgets;
 		};
 		B90FA116C00A594C1E94524E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 299779D61F7384D22E5DC156;
+			remoteInfo = BrushStreak;
+		};
+		C9826A8F4BE4871BDF275801 = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 46F86FAA6BBF9AC94A7E4595;
 			proxyType = 1;
@@ -245,6 +256,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = TodayView.swift;
+			sourceTree = "<group>";
+		};
+		1C380E8B434017EBF8ECD46A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FlowTests.swift;
 			sourceTree = "<group>";
 		};
 		1C444A4E7AA64B70208D29A3 = {
@@ -312,6 +329,13 @@
 			lastKnownFileType = sourcecode.swift;
 			path = SettingsView.swift;
 			sourceTree = "<group>";
+		};
+		522FFF92C5389DEF873CDDCC = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BrushStreakUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		59D2FD426E1A42CD742E736A = {
 			isa = PBXFileReference;
@@ -505,6 +529,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		95AF5B48675D342591ACB218 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0CB42D7678BE87EEBE8D02B8 = {
 			isa = PBXGroup;
 			children = (
@@ -553,6 +584,7 @@
 				493157FCE9623108C714028A,
 				0CB42D7678BE87EEBE8D02B8,
 				1195818DFA619D78E6C55AD1,
+				A4EA66A86EAE54865904743F,
 				FCE477D1185A183028559B4D,
 			);
 			sourceTree = "<group>";
@@ -608,12 +640,21 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		A4EA66A86EAE54865904743F = {
+			isa = PBXGroup;
+			children = (
+				1C380E8B434017EBF8ECD46A,
+			);
+			path = BrushStreakUITests;
+			sourceTree = "<group>";
+		};
 		FCE477D1185A183028559B4D = {
 			isa = PBXGroup;
 			children = (
 				5A07B39B079D429B404E4D0F,
 				A15BFFC3225D05BA08F954F3,
 				EF5A294AEFE7B29FA0C30183,
+				522FFF92C5389DEF873CDDCC,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -636,6 +677,24 @@
 			productName = BrushStreak;
 			productReference = 5A07B39B079D429B404E4D0F;
 			productType = "com.apple.product-type.application";
+		};
+		4E20F2BA781AA2D0EDEE2E9B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F52246257712FD76B8331401;
+			buildPhases = (
+				22CB8EC64359738DA8AAD26A,
+				95AF5B48675D342591ACB218,
+				93AA35749DE053210449F1F1,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E6F5EAE1F1545AEE361D2355,
+			);
+			name = BrushStreakUITests;
+			productName = BrushStreakUITests;
+			productReference = 522FFF92C5389DEF873CDDCC;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		E36044663A9C3994A18A1B9D = {
 			isa = PBXNativeTarget;
@@ -681,6 +740,9 @@
 					E36044663A9C3994A18A1B9D = {
 						TestTargetID = 299779D61F7384D22E5DC156;
 					};
+					4E20F2BA781AA2D0EDEE2E9B = {
+						TestTargetID = 299779D61F7384D22E5DC156;
+					};
 				};
 			};
 			buildConfigurationList = 2929D8BC0CA11EC77EAF5AA0;
@@ -699,6 +761,7 @@
 				299779D61F7384D22E5DC156,
 				EFE96747FBB902012D5E0E36,
 				E36044663A9C3994A18A1B9D,
+				4E20F2BA781AA2D0EDEE2E9B,
 			);
 		};
 		20C2BBAE1A84E88CC8E83FC4 = {
@@ -717,10 +780,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		93AA35749DE053210449F1F1 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5644BB3630159EC8C40ADD3 = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22CB8EC64359738DA8AAD26A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8A9CF318C8164FB117D688E,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -798,6 +876,11 @@
 			isa = PBXTargetDependency;
 			target = EFE96747FBB902012D5E0E36;
 			targetProxy = A46F7F8A7CC7E409B8607F82;
+		};
+		E6F5EAE1F1545AEE361D2355 = {
+			isa = PBXTargetDependency;
+			target = 299779D61F7384D22E5DC156;
+			targetProxy = C9826A8F4BE4871BDF275801;
 		};
 		1A758279DFF7234A08C27C38 = {
 			isa = XCBuildConfiguration;
@@ -877,6 +960,21 @@
 			};
 			name = Release;
 		};
+		BAEED8614E4D67F5C2D5C81A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				SWIFT_VERSION = 5.0;
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRUSH_BUNDLE_ID).uitests";
+				TEST_TARGET_NAME = BrushStreak;
+			};
+			name = Debug;
+		};
 		C56CC46ABEE1CC7CE78EC10A = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -911,6 +1009,21 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ECD7369A960A84EED2468691 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				SWIFT_VERSION = 5.0;
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRUSH_BUNDLE_ID).uitests";
+				TEST_TARGET_NAME = BrushStreak;
 			};
 			name = Release;
 		};
@@ -992,6 +1105,15 @@
 			buildConfigurations = (
 				1A758279DFF7234A08C27C38,
 				8D1CEC914DD0B43730B48F2E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F52246257712FD76B8331401 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BAEED8614E4D67F5C2D5C81A,
+				ECD7369A960A84EED2468691,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
