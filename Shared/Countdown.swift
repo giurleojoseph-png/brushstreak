@@ -96,20 +96,28 @@ struct CountdownButtons: View {
     var body: some View {
         HStack(spacing: 10) {
             ForEach(attributes.routine.tasks) { task in
-                let done = state.done.contains(task.rawValue)
-                Button(intent: LogTaskIntent(task: task, dayText: attributes.dayText)) {
-                    HStack(spacing: 6) {
-                        Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                        Text(done ? (task.isBrushing ? "Brushed" : "Flossed") : task.title)
+                // A finished task is plain text: iOS fades disabled buttons until they are hard to read.
+                if state.done.contains(task.rawValue) {
+                    pill(task.isBrushing ? "Brushed" : "Flossed", icon: "checkmark.circle.fill",
+                         text: Color(hex: 0x0F2330), fill: 0.95)
+                } else {
+                    Button(intent: LogTaskIntent(task: task, dayText: attributes.dayText)) {
+                        pill(task.title, icon: "circle", text: .white, fill: 0.2)
                     }
-                    .font(.rounded(16, .bold))
-                    .foregroundStyle(done ? Color(hex: 0x0F2330) : Color.white)
-                    .frame(maxWidth: .infinity, minHeight: 38)
-                    .background(.white.opacity(done ? 0.95 : 0.2), in: Capsule())
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
-                .disabled(done)
             }
         }
+    }
+
+    private func pill(_ title: String, icon: String, text: Color, fill: Double) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).accessibilityHidden(true)
+            Text(title)
+        }
+        .font(.rounded(16, .bold))
+        .foregroundStyle(text)
+        .frame(maxWidth: .infinity, minHeight: 38)
+        .background(.white.opacity(fill), in: Capsule())
     }
 }

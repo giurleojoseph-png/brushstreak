@@ -23,6 +23,17 @@ final class FlowTests: XCTestCase {
         add(note)
     }
 
+    /// iOS starts the closed app by itself to handle a button. A slow test Mac needs a while for
+    /// that, and launching the app from here before it is finished would kill it halfway.
+    private func waitUntilHandled(_ name: String) {
+        let tapped = Date()
+        while app.state == .notRunning, Date().timeIntervalSince(tapped) < 60 { usleep(200_000) }
+        let started = Date().timeIntervalSince(tapped)
+        while app.state == .runningBackground, Date().timeIntervalSince(tapped) < 90 { usleep(200_000) }
+        text(name, String(format: "started after %.1f s, finished after %.1f s, state %d", started,
+                          Date().timeIntervalSince(tapped), app.state.rawValue))
+    }
+
     @discardableResult
     private func wait(_ element: XCUIElement, _ seconds: TimeInterval = 15, _ note: String = "", line: UInt = #line) -> XCUIElement {
         if !element.waitForExistence(timeout: seconds) {
@@ -84,7 +95,7 @@ final class FlowTests: XCTestCase {
         banner.press(forDuration: 1.5)
         photo("7-notification-open")
         wait(springboard.buttons["Both done"], 10, "notification button").tap()
-        sleep(6)
+        waitUntilHandled("notification-button")
         XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
 
         // Logged without opening the app.
@@ -147,16 +158,18 @@ final class FlowTests: XCTestCase {
 
         wait(springboard.buttons["Brush"], 10, "countdown button on the Lock Screen").tap()
         let tapped = Date()
-        wait(springboard.buttons["Brushed"], 25, "the countdown should show the logged task")
+        let brushed = springboard.descendants(matching: .any).matching(NSPredicate(format: "label == 'Brushed'")).firstMatch
+        wait(brushed, 60, "the countdown should show the logged task")
         text("seconds-until-brushed", String(format: "%.1f", Date().timeIntervalSince(tapped)))
         photo("lock-2-brushed")
         XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
 
         // Both done: nothing is left to count down to.
         springboard.buttons["Floss"].tap()
-        expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: springboard.buttons["Brushed"])
-        waitForExpectations(timeout: 25)
+        expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: brushed)
+        waitForExpectations(timeout: 60)
         photo("lock-3-finished")
+        waitUntilHandled("lock-button")
 
         app.launchArguments = []
         app.launch()
