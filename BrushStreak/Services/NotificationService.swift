@@ -156,6 +156,18 @@ final class NotificationService {
 
     // MARK: One-off notifications
 
+    /// Installing a renewed copy moves these, because they keep the same names.
+    func scheduleRenewal(_ expiry: Date, now: Date) async {
+        for notice in InstallExpiry.notices(for: expiry, now: now) {
+            let content = UNMutableNotificationContent()
+            content.title = notice.title
+            content.body = notice.body
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, notice.date.timeIntervalSince(now)), repeats: false)
+            try? await center.add(UNNotificationRequest(identifier: notice.id, content: content, trigger: trigger))
+        }
+    }
+
     /// Returns false if iOS did not take it, so the caller can try again later.
     func send(_ alert: WakeAlert) async -> Bool {
         let content = Self.content(alert.title, alert.body, routine: .morning, day: alert.day, category: Category.reminder)

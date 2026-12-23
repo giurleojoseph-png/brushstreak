@@ -24,7 +24,9 @@ The Run button installs the optimized build and does not attach Xcode's debugger
 
 ## Weekly renewal
 
-Apps installed with a free Apple Account stop opening after 7 days. Connect the phone and press Command-R before then. Installing over the old copy keeps your history. **Deleting the app erases it.**
+With a free Apple Account, Apple's signing profile lasts 7 days, and then the app stops opening. Settings > This copy shows the exact time, and BrushStreak sends a notification the day before and again at the end. Once it has run out, connect the phone and press Command-R. Xcode then gets a new profile for another 7 days. Pressing it earlier usually changes nothing, because Xcode keeps using the old profile until it runs out.
+
+Installing over the old copy keeps your history. **Deleting the app erases it.**
 
 ## Connect Fitbit sleep
 

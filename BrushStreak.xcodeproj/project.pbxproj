@@ -30,9 +30,17 @@
 				);
 			};
 		};
+		197E4412C6CCCAADC104B864 = {
+			isa = PBXBuildFile;
+			fileRef = AAC764F224B6340AE75069B4;
+		};
 		1CBA190C769A456BD128FC68 = {
 			isa = PBXBuildFile;
 			fileRef = 39D0DDB3F62C316F398C1C43;
+		};
+		25A84277197F0006F4ABF276 = {
+			isa = PBXBuildFile;
+			fileRef = CFCBB536F4378583BEA1BD9E;
 		};
 		2D1CD65377A5E7B4DDF08329 = {
 			isa = PBXBuildFile;
@@ -65,6 +73,10 @@
 		5E9DC312FE04EA77C18FEB62 = {
 			isa = PBXBuildFile;
 			fileRef = 156C4262D9A138F31C332058;
+		};
+		60EF425B4FCE4AA834A82BDF = {
+			isa = PBXBuildFile;
+			fileRef = AAC764F224B6340AE75069B4;
 		};
 		648A2DA967EC5CF929A65E06 = {
 			isa = PBXBuildFile;
@@ -439,6 +451,12 @@
 			path = DayTests.swift;
 			sourceTree = "<group>";
 		};
+		AAC764F224B6340AE75069B4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = InstallExpiry.swift;
+			sourceTree = "<group>";
+		};
 		AE5617D8B1B5FB53C7104E3A = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -485,6 +503,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = StreakTests.swift;
+			sourceTree = "<group>";
+		};
+		CFCBB536F4378583BEA1BD9E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = InstallExpiryTests.swift;
 			sourceTree = "<group>";
 		};
 		CFE3DDAB1776BF0716D34BE0 = {
@@ -586,6 +610,7 @@
 			isa = PBXGroup;
 			children = (
 				A5F5385B11D6075FCBB062F8,
+				CFCBB536F4378583BEA1BD9E,
 				4AF43A2522CCB19B91E2EDFB,
 				3E2FB20DF8B0C70D8D1FE4D2,
 				B05D5DE70E0EF380090841EB,
@@ -643,6 +668,7 @@
 			children = (
 				0E1F089BEF0FE22B6A062F7D,
 				D8D6D3963D301D5F681B7B6F,
+				AAC764F224B6340AE75069B4,
 				402FC47617CAF173972BA005,
 				9721C7E85E42ABF65F32AEA4,
 				845504C02934DA273544E6A5,
@@ -845,6 +871,7 @@
 			files = (
 				8D5B3031A6EE57F7473FFE88,
 				6A2075B0D1DED37E8803C809,
+				197E4412C6CCCAADC104B864,
 				B9E8992FB6A97F1CB2A2585D,
 				DCBEA5CB8D3C05FFF190CC0A,
 				FCC85FD40D99E97A5ABED8CE,
@@ -879,6 +906,7 @@
 			files = (
 				6A6F7CA18B4B14CD56D4EFD5,
 				79AFE2EE8B0135DE26D63303,
+				60EF425B4FCE4AA834A82BDF,
 				648A2DA967EC5CF929A65E06,
 				7F8E1A78CDE0ABED66B1427B,
 				5D2F7F14C84866E5AAFFD48C,
@@ -899,6 +927,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3E1C77003D6259D87A7785FA,
+				25A84277197F0006F4ABF276,
 				7C184C4A77102D5FA1F357D5,
 				95DFC6842A1F2C88E5529D64,
 				7FC97843B7E7860C05BF0CBF,

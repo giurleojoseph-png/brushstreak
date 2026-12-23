@@ -18,6 +18,7 @@ struct SettingsView: View {
                 followUpSection
                 lookSection
                 if model.reminderStatus.isAllowed { checkSection }
+                if let expires = model.expires { renewalSection(expires) }
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background.ignoresSafeArea())
@@ -177,6 +178,16 @@ struct SettingsView: View {
             Text("Reminder check")
         } footer: {
             Text("The first reminder of each window repeats even if you never open the app. Follow-ups are set about a week ahead and refresh when you open the app or use a notification button. A Focus, including Sleep, can silence them unless you allow BrushStreak in it.")
+        }
+    }
+
+    private func renewalSection(_ expires: Date) -> some View {
+        Section {
+            LabeledContent("Opens until") { Text(expires, format: .dateTime.weekday().month().day().hour().minute()) }
+        } header: {
+            Text("This copy")
+        } footer: {
+            Text("With a free Apple Account, a copy opens for 7 days. After that, connect this iPhone to your Mac and press Run in Xcode. You get a notification the day before, and your history stays.")
         }
     }
 }

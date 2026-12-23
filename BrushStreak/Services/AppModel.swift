@@ -44,6 +44,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var isSetUp: Bool
     @Published var errorMessage: String?
 
+    /// When this copy stops opening and has to be renewed from the Mac. Nil if it never does.
+    let expires: Date?
+
     let notifications = NotificationService()
     private let sleepService = SleepService()
     private let store: CompletionStore?
@@ -72,6 +75,7 @@ final class AppModel: ObservableObject {
     init(store injectedStore: CompletionStore? = nil, defaults: UserDefaults = .standard, isLive: Bool = true) {
         self.defaults = defaults
         self.isLive = isLive
+        expires = isLive ? InstallExpiry.ofThisApp : Date().addingTimeInterval(6.2 * 86_400)
         reminders = Self.read(ReminderSettings.self, Key.reminders, defaults) ?? ReminderSettings()
         isSetUp = defaults.bool(forKey: Key.isSetUp)
         var engine = BrushEngine(schedule: Self.read(SleepSchedule.self, Key.schedule, defaults) ?? .standard)
@@ -373,6 +377,7 @@ final class AppModel: ObservableObject {
             }
         }
         reminderStatus = await notifications.sync(plan.notifications)
+        if reminderStatus.isAllowed, let expires { await notifications.scheduleRenewal(expires, now: now) }
 
         let log = engine.log
         await notifications.clearDelivered { routine, reminderDay, deliveredAt in
