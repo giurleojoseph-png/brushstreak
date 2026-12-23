@@ -365,7 +365,8 @@ final class AppModel: ObservableObject {
 
         // If the history is unavailable, keep whatever is scheduled instead of guessing.
         guard store != nil, isSetUp else { return }
-        await LiveCountdown.refresh(state(at: now), canStart: UIApplication.shared.applicationState == .active)
+        // Runs beside the reminders, so neither waits for the other.
+        async let countdown: Void = LiveCountdown.refresh(state(at: now), canStart: UIApplication.shared.applicationState == .active)
         let sent = defaults.string(forKey: Key.wakeAlertDay).flatMap { DayKey($0) }
         let plan = ReminderPlanner.plan(now: now, timeZone: clock.timeZone, engine: engine, settings: reminders, wakeAlertSentFor: sent)
         if let alert = plan.wakeAlert {
@@ -385,6 +386,7 @@ final class AppModel: ObservableObject {
             return log.remaining(routine, on: reminderDay).isEmpty
                 || ActionResolver.day(reminderDay: reminderDay, now: now, clock: clock) == nil
         }
+        await countdown
     }
 
     // MARK: Notifications

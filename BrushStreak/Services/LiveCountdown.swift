@@ -11,11 +11,27 @@ enum LiveCountdown {
     /// The window the countdown was last started for, so one the user swiped away stays away.
     private static let startedKey = "liveCountdownStartedFor"
 
+    private static var isLoaded = false
+
+    /// When iOS has just started the app to handle a button, the list of running countdowns can
+    /// still be empty. Waits for it once, and only if a countdown was started.
+    private static func load() async {
+        guard !isLoaded, UserDefaults.standard.string(forKey: startedKey) != nil else { return }
+        for _ in 0..<20 where Activity<CountdownAttributes>.activities.isEmpty {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        isLoaded = true
+    }
+
     private static var isOn: Bool {
         UserDefaults.standard.object(forKey: settingKey) as? Bool ?? true
     }
 
     static func refresh(_ state: WidgetState, canStart: Bool) async {
+        note("before waiting: \(Activity<CountdownAttributes>.activities.count)")
+        await load()
+        note("after waiting: \(Activity<CountdownAttributes>.activities.count)")
+        defer { note("finished") }
         guard isOn, case .open(let closes) = state.state(of: state.focus) else {
             UserDefaults.standard.removeObject(forKey: startedKey)
             for activity in Activity<CountdownAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) }
@@ -38,6 +54,7 @@ enum LiveCountdown {
                 await activity.end(nil, dismissalPolicy: .immediate)
             } else if activity.content.state != content.state {
                 await activity.update(content)
+                note("updated, done: \(content.state.done)")
             }
         }
 
@@ -52,5 +69,11 @@ enum LiveCountdown {
         if (try? Activity.request(attributes: attributes, content: content)) != nil {
             UserDefaults.standard.set(window, forKey: startedKey)
         }
+    }
+
+    private static func note(_ text: String) {
+        #if DEBUG
+        Demo.note("countdown " + text)
+        #endif
     }
 }

@@ -67,6 +67,7 @@ for t in m:
         if f.endswith('.txt'): open('out/ui/'+n+('' if n.endswith('.txt') else '.txt'),'w').write(open(f, errors='replace').read())
         if f.endswith('.png'): subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','85','-Z','1500',f,'--out','out/ui/'+os.path.splitext(n)[0]+'.jpg'], stdout=subprocess.DEVNULL)
 P
+cp "$(xcrun simctl get_app_container "$UDID" $APP_ID data)/Library/Caches/notes.txt" out/notes.txt 2>/dev/null
 APP=$(ls -d dd/Build/Products/Release-iphonesimulator/BrushStreak.app 2>/dev/null)
 if [ -n "$APP" ]; then
   xcrun simctl install "$UDID" "$APP"

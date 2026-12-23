@@ -20,6 +20,16 @@ enum Demo {
         }
     }
 
+    /// Timings for the automated tests, which copy this file out of the simulator.
+    static func note(_ text: String) {
+        let file = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("notes.txt")
+        let line = Data("\(String(format: "%.2f", Date().timeIntervalSince1970)) pid \(ProcessInfo.processInfo.processIdentifier) \(text)\n".utf8)
+        guard let handle = try? FileHandle(forWritingTo: file) else { return (try? line.write(to: file)) ?? () }
+        handle.seekToEndOfFile()
+        handle.write(line)
+        try? handle.close()
+    }
+
     static var tab: RootView.Tab {
         switch name {
         case "history": return .history

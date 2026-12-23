@@ -5,6 +5,8 @@ final class FlowTests: XCTestCase {
     private let app = XCUIApplication()
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
+    private var shortName: String { name.replacingOccurrences(of: "[^A-Za-z]", with: "", options: .regularExpression).replacingOccurrences(of: "BrushStreakUITestsFlowTests", with: "") }
+
     override func setUp() {
         continueAfterFailure = false
     }
@@ -37,9 +39,9 @@ final class FlowTests: XCTestCase {
     @discardableResult
     private func wait(_ element: XCUIElement, _ seconds: TimeInterval = 15, _ note: String = "", line: UInt = #line) -> XCUIElement {
         if !element.waitForExistence(timeout: seconds) {
-            photo("missing")
-            text("missing-app", app.debugDescription)
-            text("missing-springboard", springboard.debugDescription)
+            photo("missing-\(shortName)")
+            text("missing-\(shortName)-app", app.debugDescription)
+            text("missing-\(shortName)-springboard", springboard.debugDescription)
             XCTFail("not found: \(element) \(note)", line: line)
         }
         return element
