@@ -16,11 +16,20 @@ final class FlowTests: XCTestCase {
         add(shot)
     }
 
+    private func text(_ name: String, _ content: String) {
+        let note = XCTAttachment(string: content)
+        note.name = name
+        note.lifetime = .keepAlways
+        add(note)
+    }
+
     @discardableResult
     private func wait(_ element: XCUIElement, _ seconds: TimeInterval = 15, _ note: String = "", line: UInt = #line) -> XCUIElement {
         if !element.waitForExistence(timeout: seconds) {
             photo("missing")
-            XCTFail("not found: \(element) \(note)\n\(app.debugDescription.prefix(6000))", line: line)
+            text("missing-app", app.debugDescription)
+            text("missing-springboard", springboard.debugDescription)
+            XCTFail("not found: \(element) \(note)", line: line)
         }
         return element
     }
@@ -79,7 +88,7 @@ final class FlowTests: XCTestCase {
         XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
 
         // Logged without opening the app.
-        app.launchArguments = hours
+        app.launchArguments = []
         app.launch()
         let morning = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Morning. Done in time'")).firstMatch
         wait(morning, 15, "morning logged from the notification")
@@ -119,29 +128,41 @@ final class FlowTests: XCTestCase {
         wait(app.buttons["Morning brush"])
         sleep(3)
         XCUIDevice.shared.press(.home)
-        sleep(2)
-        photo("lock-0-island")
+        sleep(1)
+        photo("lock-0-home-1s")
+        sleep(4)
+        photo("lock-0-home-5s")
+        text("home-tree", springboard.debugDescription)
         app.terminate()
 
         let lock = NSSelectorFromString("pressLockButton")
         XCUIDevice.shared.perform(lock)
         sleep(2)
         XCUIDevice.shared.perform(lock)
-        sleep(3)
+        sleep(2)
         photo("lock-1-screen")
-        let brush = springboard.buttons["Brush"]
-        wait(brush, 10, "countdown button on the Lock Screen: \(springboard.debugDescription.prefix(9000))")
-        brush.tap()
-        sleep(5)
+        // iOS asks once whether the app may show countdowns.
+        let allow = springboard.buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+
+        wait(springboard.buttons["Brush"], 10, "countdown button on the Lock Screen").tap()
+        let tapped = Date()
+        wait(springboard.buttons["Brushed"], 25, "the countdown should show the logged task")
+        text("seconds-until-brushed", String(format: "%.1f", Date().timeIntervalSince(tapped)))
         photo("lock-2-brushed")
         XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
 
-        app.launchArguments = hours
+        // Both done: nothing is left to count down to.
+        springboard.buttons["Floss"].tap()
+        expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: springboard.buttons["Brushed"])
+        waitForExpectations(timeout: 25)
+        photo("lock-3-finished")
+
+        app.launchArguments = []
         app.launch()
-        let tile = app.buttons["Morning brush"]
-        wait(tile)
-        photo("lock-3-app")
-        XCTAssertTrue((tile.value as? String ?? "").hasPrefix("Done"), "logged from the Lock Screen: \(String(describing: tile.value))")
+        let morning = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Morning. Done in time'")).firstMatch
+        wait(morning, 15, "both logged in time from the Lock Screen")
+        photo("lock-4-app")
     }
 
     func testTimer() {

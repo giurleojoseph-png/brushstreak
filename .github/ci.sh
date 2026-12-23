@@ -12,7 +12,7 @@ keep_tail() { tail -c 150000 "out/$1.log" > "out/$1-tail.log"; rm -f "out/$1.log
 OPTIMIZED="-configuration Release ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG"
 
 if [ "$1" = build ]; then
-  say "commit $GITHUB_SHA"
+  say "commit $(git rev-parse HEAD)"
   ls -d /Applications/Xcode*.app > out/xcodes.txt
   xcrun simctl list runtimes >> out/xcodes.txt
   # macOS 15 uses the version of the real install. Newer Macs try the newest iOS.
@@ -64,6 +64,7 @@ for t in m:
     for a in t.get('attachments', []):
         n = re.sub(r'_\d+_[0-9A-F-]{30,}', '', a.get('suggestedHumanReadableName', a['exportedFileName']))
         f = '/tmp/att/' + a['exportedFileName']
+        if f.endswith('.txt'): open('out/ui/'+n+('' if n.endswith('.txt') else '.txt'),'w').write(open(f, errors='replace').read())
         if f.endswith('.png'): subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','85','-Z','1500',f,'--out','out/ui/'+os.path.splitext(n)[0]+'.jpg'], stdout=subprocess.DEVNULL)
 P
 APP=$(ls -d dd/Build/Products/Release-iphonesimulator/BrushStreak.app 2>/dev/null)

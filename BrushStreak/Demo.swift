@@ -9,7 +9,10 @@ enum Demo {
     /// Automated tests launch with `-resetData 1` to start like a fresh install.
     static func resetIfAsked() {
         guard UserDefaults.standard.bool(forKey: "resetData"), let id = Bundle.main.bundleIdentifier else { return }
+        // Launch arguments are missing when iOS starts the app by itself, so store the test's hours.
+        let hours = UserDefaults.standard.object(forKey: "schedule.v1")
         UserDefaults.standard.removePersistentDomain(forName: id)
+        if let hours { UserDefaults.standard.set(hours, forKey: "schedule.v1") }
         let folder = URL.applicationSupportDirectory
         for file in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
         where file.lastPathComponent.hasPrefix("BrushStreak.store") {

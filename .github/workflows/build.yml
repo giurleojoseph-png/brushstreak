@@ -18,7 +18,10 @@ jobs:
       TOKEN: ${{ github.token }}
       OS: ${{ matrix.os }}
     steps:
+      # The newest code, not the code that started the wait: jobs can sit in line for a long time.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Build
         run: bash .github/ci.sh build
       - name: Publish build result
