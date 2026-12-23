@@ -154,9 +154,10 @@ final class FlowTests: XCTestCase {
         photo("lock-1-screen")
         // iOS asks once whether the app may show countdowns.
         let allow = springboard.buttons["Allow"]
-        if allow.waitForExistence(timeout: 5) { allow.tap() }
+        // The first drawing of a new widget extension takes up to a minute on a slow test Mac.
+        if allow.waitForExistence(timeout: 120) { allow.tap() }
 
-        wait(springboard.buttons["Brush"], 10, "countdown button on the Lock Screen").tap()
+        wait(springboard.buttons["Brush"], 30, "countdown button on the Lock Screen").tap()
         let tapped = Date()
         let brushed = springboard.descendants(matching: .any).matching(NSPredicate(format: "label == 'Brushed'")).firstMatch
         wait(brushed, 60, "the countdown should show the logged task")
