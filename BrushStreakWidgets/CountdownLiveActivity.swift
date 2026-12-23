@@ -46,5 +46,6 @@ struct CountdownLiveActivity: Widget {
     private func symbol(_ routine: Routine) -> some View {
         Image(systemName: routine == .morning ? "sun.max.fill" : "moon.fill")
             .foregroundStyle(routine == .morning ? Theme.sun : Theme.moon)
+            .accessibilityLabel(routine == .morning ? "Morning brushing" : "Night brushing")
     }
 }

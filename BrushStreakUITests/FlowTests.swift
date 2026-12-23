@@ -164,6 +164,7 @@ final class FlowTests: XCTestCase {
         let brushed = springboard.descendants(matching: .any).matching(NSPredicate(format: "label == 'Brushed'")).firstMatch
         wait(brushed, 60, "the countdown should show the logged task")
         text("seconds-until-brushed", String(format: "%.1f", Date().timeIntervalSince(tapped)))
+        sleep(2)
         photo("lock-2-brushed")
         XCTAssertNotEqual(app.state, .runningForeground, "the button must not open the app")
 
